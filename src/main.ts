@@ -107,7 +107,9 @@ document
   .querySelector('#certifications')!
   .append(
     renderMarkdown(
-      `### Certifications\n\n${resume.certifications.map((c) => `${c.name}\n\n${c.date}`).join('\n')}`,
+      `### Certifications\n\n${resume.certifications
+        .map((c) => [c.name, c.date].filter(Boolean).join('\n\n'))
+        .join('\n')}`,
     ),
   );
 

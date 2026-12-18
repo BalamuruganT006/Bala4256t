@@ -103,7 +103,7 @@ resume = {
         {'qualification':'B.E. Computer Science and Engineering','institution':'K S R College of Engineering, Tiruchengode','status':'Pursuing · CGPA 6.9 up to 6th semester','dates':'TODO: Add attendance and graduation dates'},
         {'qualification':'HSC','institution':'Shri Vidhya Bharathi Matric Higher Secondary School','status':'75.6%','dates':'TODO: Add completion year'}
     ],
-    'certifications':[{'name':section('Certifications'),'date':'TODO: Add issue date and credential URL'}],
+    'certifications':[{'name':section('Certifications'),'date':''}],
     'achievements':['Space Shooter won the Shardeum track prize of $25 at Hack with GDG Season-03.'],
     'downloadUrl':'/resume/bala_resume.pdf',
     'source':{'file':str(resume_path), 'sections':headings},
