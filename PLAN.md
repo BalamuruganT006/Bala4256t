@@ -28,7 +28,7 @@ An instrument-panel aesthetic: warm paper, ink, rust-orange accents, ruled proje
 2. In-memory file system and shell: normalized paths, history, completion, all requested commands, shared section/project state.
 3. Safe Markdown renderer and monospace wrapping/pagination; use rendered text for the CRT and semantic HTML for normal mode.
 4. Procedural Three.js computer: bevelled housing, curved screen CanvasTexture, CRT shader and animated keyboard. Updated against the owner's 2026-12-18 video reference: charcoal retro boot progress, automatic entry, fullscreen CRT close-up and a pinned scroll sequence that pulls back and rotates the machine before revealing the introduction. The cue can advance the sequence; scrolling upward reverses it. Reduced motion uses a static split layout; mobile and WebGL fallback retain the conventional page. Desktop wheel easing and section reveals preserve native keyboard/touch/terminal scrolling.
-5. Semantic normal mode: complete shared content, project filters/details, sections, resume and contacts; mobile 2D terminal.
+5. Semantic normal mode: complete shared content, project filters/details, sections, resume and contacts. Mobile now includes the 3D workstation with native touch-driven scrolling, portrait camera framing and a stacked intro. The 2D terminal remains available on every screen and as a WebGL fallback.
 6. Reduced motion, focus handling, WebGL fallback, SEO, disposal, lint, formatting, unit tests and production build.
 
 ## Missing information / TODO
@@ -37,7 +37,7 @@ An instrument-panel aesthetic: warm paper, ink, rust-orange accents, ruled proje
 - Confirm ownership and exact contributions for local projects not named on the resume.
 - Resolve Crisesfication1 / S2.O / Solution variants before featuring.
 - Locate Space Shooter, π-tracer, FellowSync and Blocksmiths source folders.
-- Set the production canonical URL and OpenGraph absolute image URL before deployment.
+- Vercel deployment configuration, build-time canonical/Open Graph URLs, robots/sitemap generation, PNG social preview and hashed-asset caching are prepared. Set SITE_URL when a custom domain replaces the default Vercel production domain.
 - Content synchronization re-scans local files and parses current PDF sections, skills, experience and education. The parsers follow this resume's format; review them if its structure changes. Resume-only project descriptions use reviewed mappings.
 
 ## All scanned candidates

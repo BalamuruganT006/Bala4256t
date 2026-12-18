@@ -1,0 +1,17 @@
+node_modules/
+dist/
+tmp/
+temp/
+.git/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+scripts/
+PLAN.md
+src/data/inventory.json
+public/images/profile/README.md
+.env*
+*.log
+__pycache__/
+*.py[cod]

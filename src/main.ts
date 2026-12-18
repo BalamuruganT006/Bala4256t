@@ -8,7 +8,7 @@ import type { Effect } from './core/shell';
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
 <a class="skip-link" href="#content">Skip to content</a>
-<header class="site-header"><a href="#" class="wordmark" aria-label="Balamurugan T. home">bt<span class="wordmark-dot">.</span><span class="wordmark-label">BALAMURUGAN T.<small>PERSONAL WORKSTATION</small></span></a><nav aria-label="Main navigation"><a href="#projects" data-section="projects">Work <span>01</span></a><a href="#about" data-section="about">About <span>02</span></a><a href="#contact" data-section="contact">Contact <span>03</span></a></nav><button id="mode-toggle" class="mode-toggle" aria-pressed="false">Skip to normal site <span aria-hidden="true">↗</span></button></header>
+<header class="site-header"><a href="#" class="wordmark" aria-label="Balamurugan T. home">bt<span class="wordmark-dot">.</span><span class="wordmark-label">BALAMURUGAN T.<small>PERSONAL WORKSTATION</small></span></a><nav aria-label="Main navigation"><a href="#projects" data-section="projects">Work <span>01</span></a><a href="#about" data-section="about">About <span>02</span></a><a href="#contact" data-section="contact">Contact <span>03</span></a></nav></header>
 <main>
 <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> A DEVELOPER'S WORK IN PROGRESS</p><h1 id="hero-title">Curiosity, <br>meet <span>code.</span></h1><p class="intro">I'm Balamurugan T. <br>A computer science undergraduate <br>building for the web and beyond.</p><div class="hero-actions"><a class="button primary" href="#projects" data-section="projects">Explore my work <span aria-hidden="true">↘</span></a><a class="text-link" href="${resume.downloadUrl}" download>Resume <span aria-hidden="true">↓</span></a></div><p class="hero-note"><span aria-hidden="true">↳</span> A little nostalgia. A lot to explore.</p></div>
 <div class="workstation"><div class="machine-topline"><span>EXHIBIT 001 / bala4256t</span><span>INTERACTIVE · 3D</span></div><div id="scene" role="img" aria-label="Original cream bala4256t retro computer displaying the interactive terminal"><div class="scene-loading">INITIALIZING WORKSTATION<span>Local content. No floppy required.</span></div></div><div class="machine-caption"><button id="focus-terminal"><span class="status-dot"></span> Click the screen or press here to type</button><span class="caption-stamp">64K<br>OF CURIOSITY</span></div></div></section>
@@ -38,7 +38,7 @@ scrollCue.addEventListener('click', (event) => {
   event.preventDefault();
   startup.finish(true);
   window.scrollTo({
-    top: hero.offsetTop + hero.offsetHeight - innerHeight,
+    top: hero.offsetTop + hero.offsetHeight - stage.offsetHeight,
     behavior: motionBehavior(),
   });
 });
@@ -352,7 +352,7 @@ document.querySelector('#focus-terminal')!.addEventListener('click', () => {
     .scrollIntoView({ behavior: motionBehavior(), block: 'center' });
 });
 async function loadScene() {
-  if (gui || matchMedia('(max-width: 760px)').matches) {
+  if (gui) {
     startup.ready('Lightweight terminal ready. Your next command awaits.');
     return;
   }
@@ -380,11 +380,6 @@ function setMode(next: boolean) {
   startup.finish(true);
   gui = next;
   document.body.classList.toggle('normal-mode', gui);
-  const button = document.querySelector<HTMLButtonElement>('#mode-toggle')!;
-  button.setAttribute('aria-pressed', String(gui));
-  button.innerHTML = gui
-    ? 'Enter computer mode <span aria-hidden="true">↗</span>'
-    : 'Skip to normal site <span aria-hidden="true">↗</span>';
   loadToken++;
   teardown?.();
   teardown = undefined;
@@ -398,15 +393,6 @@ function setMode(next: boolean) {
     void loadScene();
   }
 }
-document.querySelector('#mode-toggle')!.addEventListener('click', () => setMode(!gui));
-const mobile = matchMedia('(max-width: 760px)');
-mobile.addEventListener('change', () => {
-  teardown?.();
-  teardown = undefined;
-  document.body.classList.remove('scene-ready');
-  loadToken++;
-  if (!mobile.matches) void loadScene();
-});
 void loadScene();
 const sectionObserver = new IntersectionObserver(
   (entries) => {
@@ -423,7 +409,8 @@ const sectionObserver = new IntersectionObserver(
 document.querySelectorAll('#content > section').forEach((s) => sectionObserver.observe(s));
 if (location.hash && document.getElementById(location.hash.slice(1)))
   navigate(location.hash.slice(1), false);
-window.addEventListener('pagehide', () => {
+window.addEventListener('pagehide', (event) => {
+  if (event.persisted) return;
   loadToken++;
   teardown?.();
   terminal.destroy();

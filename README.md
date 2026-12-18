@@ -4,7 +4,7 @@ An original developer portfolio with an interactive, procedurally modelled retro
 
 ## Run
 
-Requires Node.js 20.19+ or 22.12+ and npm.
+Requires Node.js 22 and npm. Vercel uses the Node.js version declared in `package.json`.
 
 ```powershell
 npm install --registry=https://registry.npmjs.org
@@ -20,6 +20,22 @@ npm run test
 npm run lint
 npm run format
 ```
+
+## Deploy to Vercel
+
+The root folder is the deployment root. `vercel.json` selects Vite, runs `npm ci` and `npm run build`, and serves `dist`. There is no backend or required secret. Content maintenance scripts and local project folders are not needed during a deployment.
+
+```powershell
+npm run lint
+npm test
+npm run build
+vercel login
+vercel --prod
+```
+
+Alternatively, import the repository in Vercel with the project root set to this folder. The checked-in configuration supplies the build settings. `.vercelignore` excludes temporary captures, dependencies, local scripts and scan inventory from CLI uploads. `.vercel/` and environment files are ignored by Git.
+
+Production builds use `VERCEL_PROJECT_PRODUCTION_URL` for the canonical URL, Open Graph URL and sitemap. Set `SITE_URL` in Vercel to the full HTTPS URL when using a custom primary domain. The social preview is `public/og.png`. Preview builds include `noindex` metadata and disallow crawling; local builds omit the canonical URL until a production domain is supplied. Only hashed `/assets/` files receive immutable year-long caching.
 
 ## Content
 
@@ -58,9 +74,9 @@ The PDF parser extracts contact hyperlinks, skills, experience and education int
 - `open tvk` shows the same details as the first project card. Commands select the matching conventional section; page navigation and project cards update the terminal. The `gui` command switches modes and takes you to the selected section.
 - Boot text types when the workstation starts. Reduced motion skips it, camera animation, parallax and flicker.
 - A charcoal retro **Booting…** screen tracks content, interface and scene readiness, then enters automatically. Enter and skip controls remain available. The CRT powers on in close-up. Deep links and reduced-motion visitors bypass the intro.
-- On desktop, the workstation stays pinned for two viewport heights of scrolling. Scrolling pulls the camera back from the glass, arcs around the complete machine and reveals the introduction. Scrolling upward reverses the sequence. The scroll cue also advances to the full workstation view.
+- The workstation stays pinned while scrolling on desktop and mobile. Scrolling pulls the camera back from the glass, arcs around the complete machine and reveals the introduction. Scrolling upward reverses the sequence. The scroll cue also advances to the full workstation view.
 - Desktop wheel scrolling uses a small, refresh-rate-independent easing loop; keyboard, touch, zoom gestures and scrolling inside the terminal retain native handling. Reduced motion uses a static workstation beside the introduction without the pinned sequence.
-- On narrow screens, the scene is not loaded and the lightweight DOM terminal is available. A WebGL failure retains the same 2D interface. The always-visible header control switches to normal browsing.
+- Narrow screens use a centered camera, a stacked introduction, a pixel ratio capped at 1.5 and smaller shadow maps. Native touch scrolling drives the 3D sequence. Reduced motion shows a static workstation; WebGL failure retains the 2D interface. The header control switches to normal browsing.
 
 ## Implementation
 
@@ -77,6 +93,6 @@ The PDF parser extracts contact hyperlinks, skills, experience and education int
 - Add verified screenshots, demo URLs and source links where marked; confirm ownership/contributions for projects not listed on the resume.
 - Locate the local source folders for Space Shooter, π-tracer, FellowSync and Blocksmiths.
 - Confirm which Crisesfication variant should represent that project.
-- Set the deployment canonical URL, `og:url`, and an absolute OpenGraph image URL. Export `public/og.svg` as PNG for broader social preview support.
+- Set `SITE_URL` in Vercel if a custom domain replaces the default production domain; canonical, Open Graph and sitemap URLs are generated during the build.
 
 No code, text, branding or assets from edh.dev are included. The bala4256t model and interface were authored for this project.

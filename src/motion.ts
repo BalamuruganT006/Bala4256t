@@ -83,7 +83,7 @@ export class ExperienceMotion {
     this.finished = true;
     clearTimeout(this.readyTimer);
     if (this.overlay.contains(document.activeElement))
-      document.querySelector<HTMLButtonElement>('#mode-toggle')?.focus({ preventScroll: true });
+      document.querySelector<HTMLAnchorElement>('.wordmark')?.focus({ preventScroll: true });
     this.main.inert = false;
     this.footer.inert = false;
     document.body.classList.remove('boot-active');

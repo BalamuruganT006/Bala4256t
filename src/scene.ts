@@ -4,12 +4,13 @@ import type { Terminal } from './terminal';
 
 export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 760px)');
   const renderer = new THREE.WebGLRenderer({
     alpha: true,
     antialias: true,
     powerPreference: 'low-power',
   });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, compact.matches ? 1.5 : 2));
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -27,7 +28,7 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   const light = new THREE.DirectionalLight(0xfff1d6, 5);
   light.position.set(-4, 8, 6);
   light.castShadow = true;
-  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.mapSize.set(compact.matches ? 512 : 1024, compact.matches ? 512 : 1024);
   light.shadow.camera.left = -6;
   light.shadow.camera.right = 6;
   light.shadow.camera.top = 6;
@@ -204,6 +205,7 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   const resize = () => {
     const w = host.clientWidth,
       h = host.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, compact.matches ? 1.5 : 2));
     renderer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -229,6 +231,7 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   });
   visibilityObserver.observe(host);
   const hero = host.closest<HTMLElement>('.hero')!;
+  const stage = hero.querySelector<HTMLElement>('.hero-stage')!;
   const heroCopy = hero.querySelector<HTMLElement>('.hero-copy')!;
   const scrollCue = hero.querySelector<HTMLElement>('.scene-scroll-cue')!;
   const caption = hero.querySelector<HTMLElement>('.machine-caption')!;
@@ -250,13 +253,13 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
     const ease = t * t * (3 - 2 * t);
     const dt = Math.min(50, now - previousTime);
     previousTime = now;
-    const immersive = !reduced.matches && !matchMedia('(max-width: 760px)').matches;
+    const immersive = !reduced.matches;
     const scrollTarget = immersive
       ? Math.min(
           1,
           Math.max(
             0,
-            -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - innerHeight),
+            -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - stage.offsetHeight),
           ),
         )
       : 1;
@@ -290,13 +293,21 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
       3.65,
       3.02 / (2 * Math.tan(THREE.MathUtils.degToRad(18)) * camera.aspect * 0.82),
     );
+    // Fit the entire cabinet and keyboard across a narrow portrait viewport.
+    const wideDistance = compact.matches
+      ? Math.max(11.8, 6.8 / (2 * Math.tan(THREE.MathUtils.degToRad(18)) * camera.aspect))
+      : 10.9;
     camera.position.set(
       pullback * 4.4 + (reduced.matches ? 0 : px * 0.075 * pullback),
       1.8 + pullback * 1.6 + (reduced.matches ? 0 : py * 0.045 * pullback),
-      1.49 + closeDistance + pullback * (10.9 - 1.49 - closeDistance) + (1 - ease) * 0.24,
+      1.49 + closeDistance + pullback * (wideDistance - 1.49 - closeDistance) + (1 - ease) * 0.24,
     );
-    if (!immersive) camera.position.set(4.4, 3.4, 11.8);
-    target.set(immersive ? -reveal * 1.65 : 0, 1.8 - pullback * 0.9, 1.49 - pullback * 1.24);
+    if (!immersive) camera.position.set(4.4, 3.4, Math.max(11.8, wideDistance));
+    target.set(
+      immersive && !compact.matches ? -reveal * 1.65 : 0,
+      1.8 - pullback * 0.9,
+      1.49 - pullback * 1.24,
+    );
     camera.lookAt(target);
     screenMat.uniforms.time.value = now / 1000;
     screenMat.uniforms.motion.value = reduced.matches ? 0 : 1;
