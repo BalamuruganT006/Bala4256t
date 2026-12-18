@@ -1,0 +1,36 @@
+# Dependencies, build output, previews, and test artifacts (at any depth).
+node_modules/
+dist/
+build/
+tmp/
+temp/
+coverage/
+playwright-report/
+test-results/
+.vite/
+.cache/
+*.tsbuildinfo
+*.log
+
+# Local secrets and machine-specific settings.
+.env
+.env.*
+!.env.example
+!.env.sample
+*.local
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Python caches from the content maintenance scripts.
+__pycache__/
+*.py[cod]
+.venv/
+venv/

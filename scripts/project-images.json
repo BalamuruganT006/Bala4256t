@@ -1,0 +1,66 @@
+{
+  "tvk": {
+    "src": "/images/projects/tvk.webp",
+    "sourceUrl": "https://tvk-ariyappampalayam.vercel.app/ta",
+    "capturedAt": "2026-12-18T15:20:37.215Z",
+    "kind": "live",
+    "width": 1280,
+    "height": 800
+  },
+  "skeduler": {
+    "src": "/images/projects/skeduler.webp",
+    "sourceUrl": "https://skeduler-nu.vercel.app/",
+    "capturedAt": "2026-12-18T15:20:43.039Z",
+    "kind": "live",
+    "width": 1280,
+    "height": 800
+  },
+  "algoflow": {
+    "src": "/images/projects/algoflow.webp",
+    "sourceUrl": "https://algo-flow-roan.vercel.app/",
+    "capturedAt": "2026-12-18T15:20:55.423Z",
+    "kind": "live",
+    "width": 1280,
+    "height": 800
+  },
+  "goa": {
+    "src": "/images/projects/goa.webp",
+    "sourceUrl": "https://frame-in-goa-nine.vercel.app/",
+    "capturedAt": "2026-12-18T15:25:58.318Z",
+    "kind": "live",
+    "width": 1280,
+    "height": 800
+  },
+  "space-shooter": {
+    "src": "/images/projects/space-shooter.webp",
+    "sourceUrl": "https://blockter-game-m8uv.vercel.app/",
+    "capturedAt": "2026-12-18T15:26:02.648Z",
+    "kind": "live",
+    "width": 1280,
+    "height": 800
+  },
+  "ff": {
+    "src": "/images/projects/ff.webp",
+    "sourceUrl": "http://127.0.0.1:5181/",
+    "capturedAt": "2026-12-18T15:33:45.572Z",
+    "kind": "local",
+    "width": 1280,
+    "height": 800
+  },
+  "sympo": {
+    "src": "/images/projects/sympo.webp",
+    "sourceUrl": "http://127.0.0.1:5182/",
+    "capturedAt": "2026-12-18T15:33:49.583Z",
+    "kind": "local",
+    "width": 1280,
+    "height": 800
+  },
+  "hostel-mess-attendance": {
+    "src": "/images/projects/hostel-mess-attendance.webp",
+    "sourceUrl": "http://127.0.0.1:5183/",
+    "capturedAt": "2026-12-18T15:33:52.871Z",
+    "kind": "local",
+    "width": 1280,
+    "height": 800
+  }
+}

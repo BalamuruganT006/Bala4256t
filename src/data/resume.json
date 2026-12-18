@@ -1,0 +1,98 @@
+{
+  "name": "Balamurugan T.",
+  "summary": "Computer Science undergraduate (B.E.) seeking a front-end/software engineering internship where I can apply my React and JavaScript skills to real-world products and keep growing as a developer. Built 7 websites, won a hackathon track prize, and had a pull request merged into the freeCodeCamp curriculum.",
+  "contact": {
+    "email": "bala4256t@gmail.com",
+    "github": "https://github.com/BalamuruganT006",
+    "linkedin": "https://www.linkedin.com/in/balamurugan-t-328140292/"
+  },
+  "skills": [
+    {
+      "name": "FrontEnd",
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript(ES6+,DOM,async/await,fetch,promises)",
+        "React(props,conditionalrendering, events)"
+      ]
+    },
+    {
+      "name": "Back End / Data",
+      "items": ["Node.js", "Express", "Python", "MongoDB (learning)", "REST APIs (Pinata)"]
+    },
+    {
+      "name": "Web3 / Cloud / Tools",
+      "items": [
+        "Solidity",
+        "RWA tokenization",
+        "AWS (cloud fundamentals)",
+        "Google OR-Tools",
+        "Git",
+        "GitHub"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Cloud Computing Intern",
+      "organization": "Thiran 360 AI",
+      "location": "Gobichettipalayam",
+      "duration": "15 days",
+      "dates": "TODO: Add experience dates",
+      "description": "Learned cloud fundamentals and practised hosting and accessing assets on AWS through hands-on sessions and live demos."
+    },
+    {
+      "role": "Open Source",
+      "organization": "freeCodeCamp",
+      "location": "",
+      "duration": "",
+      "dates": "TODO: Add experience dates",
+      "description": "Got a pull request merged into the official curriculum, clarifying the documentation and instructions for JavaScript Object.hasOwn()."
+    }
+  ],
+  "education": [
+    {
+      "qualification": "B.E. Computer Science and Engineering",
+      "institution": "K S R College of Engineering, Tiruchengode",
+      "status": "Pursuing",
+      "dates": ""
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Cloud Partner Certification",
+      "date": "TODO: Add issue date and credential URL"
+    }
+  ],
+  "achievements": [
+    "Designed, built and deployed a decentralized game end-to-end on the Shardeum Testnet; won the Shardeum track prize of $25 at Hack with GDG Season-03."
+  ],
+  "downloadUrl": "/resume/bala_resume.pdf",
+  "source": {
+    "file": "C:\\Users\\Hinata\\Downloads\\bala_resume.pdf",
+    "sections": [
+      "Summary",
+      "Education",
+      "Skills",
+      "Projects",
+      "Experience & Open Source",
+      "Achievements",
+      "Certifications"
+    ]
+  },
+  "todos": [
+    "Confirm current study status; resume dates are unspecified.",
+    "Add internship, education and certification dates.",
+    "Add deployment links for resume-only projects."
+  ],
+  "websiteCount": 7,
+  "websiteProjectIds": [
+    "tvk",
+    "goa",
+    "skeduler",
+    "algoflow",
+    "hostel-mess-attendance",
+    "sympo",
+    "springfest"
+  ]
+}

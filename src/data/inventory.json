@@ -1,0 +1,1428 @@
+[
+  {
+    "folder": "3I-Services",
+    "name": "3I-Services",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [
+      "cors",
+      "dotenv",
+      "express",
+      "firebase-admin",
+      "gsap",
+      "jsonwebtoken",
+      "lucide-react",
+      "multer",
+      "nodemailer",
+      "react",
+      "react-dom",
+      "react-router-dom",
+      "xlsx"
+    ],
+    "structure": [
+      "backend/",
+      "frontend/",
+      "backend/config/",
+      "backend/controllers/",
+      "backend/middleware/",
+      "backend/models/",
+      "backend/routes/",
+      "backend/scripts/",
+      "backend/services/",
+      "backend/utils/",
+      "frontend/src/"
+    ],
+    "readmes": [],
+    "manifests": [
+      "backend/package.json",
+      "frontend/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "AlgoFlow",
+    "name": "AlgoFlow </>",
+    "description": "Writing code is easy; understanding complex logic is hard. AlgoFlow takes your Python or JavaScript code and uses **Google Gemini AI** to generate step-by-step visual representations of how your algorithm runs.",
+    "dependencies": [
+      "@google/generative-ai",
+      "@monaco-editor/react",
+      "@vercel/analytics",
+      "@xyflow/react",
+      "cors",
+      "dotenv",
+      "express",
+      "gsap",
+      "lucide-react",
+      "mem0ai",
+      "motion",
+      "react",
+      "react-dom",
+      "react-router-dom",
+      "reactflow"
+    ],
+    "structure": [
+      "algo-client/",
+      "server/",
+      "algo-client/public/",
+      "algo-client/src/",
+      "server/config/",
+      "server/prompts/",
+      "server/routes/",
+      "server/services/"
+    ],
+    "readmes": [
+      "README.md",
+      "algo-client/README.md"
+    ],
+    "manifests": [
+      "algo-client/package.json",
+      "server/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://aistudio.google.com/apikey",
+      "https://algo-flow-roan.vercel.app",
+      "https://algoflow-backend.onrender.com`",
+      "https://app.mem0.ai/",
+      "https://babeljs.io/",
+      "https://nodejs.org/",
+      "https://oxc.rs",
+      "https://react.dev/learn/react-compiler/installation",
+      "https://render.com",
+      "https://swc.rs/",
+      "https://typescript-eslint.io",
+      "https://vercel.com",
+      "https://vite.dev/guide/rolldown",
+      "https://your-app.vercel.app`",
+      "https://your-backend-url.onrender.com"
+    ],
+    "featureEvidence": [
+      "- [What is AlgoFlow?](#what-is-algoflow)",
+      "- [Key Features](#key-features)",
+      "- [Tech Stack](#tech-stack)",
+      "- [Project Structure](#project-structure)",
+      "- [Local Setup](#local-setup)",
+      "- [Deployment Guide](#deployment-guide)",
+      "- [How It Works](#how-it-works)",
+      "- [API Endpoints](#api-endpoints)",
+      "- [Contributing](#contributing)",
+      "- **Instant Visualization** - Type code in Monaco Editor, see logic flow rendered with React Flow"
+    ]
+  },
+  {
+    "folder": "amsa",
+    "name": "amsa",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [],
+    "structure": [],
+    "readmes": [],
+    "manifests": [],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "Balamurugan_T",
+    "name": "Balamurugan_T",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [
+      "animejs",
+      "lenis",
+      "react",
+      "react-dom"
+    ],
+    "structure": [
+      "models/",
+      "public/",
+      "src/",
+      "public/fonts/",
+      "src/components/",
+      "src/hooks/"
+    ],
+    "readmes": [],
+    "manifests": [
+      "package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "claude-code",
+    "name": "Claude Code",
+    "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows -- all through natural language commands. Use it in your terminal, IDE, or tag @claude on Github.",
+    "dependencies": [],
+    "structure": [
+      "Script/",
+      "examples/",
+      "plugins/",
+      "scripts/",
+      "src/",
+      "examples/hooks/",
+      "examples/mdm/",
+      "examples/settings/",
+      "plugins/agent-sdk-dev/",
+      "plugins/claude-opus-4-5-migration/",
+      "plugins/code-review/",
+      "plugins/commit-commands/",
+      "plugins/explanatory-output-style/",
+      "plugins/feature-dev/",
+      "plugins/frontend-design/",
+      "plugins/hookify/",
+      "plugins/learning-output-style/",
+      "plugins/plugin-dev/",
+      "plugins/pr-review-toolkit/",
+      "plugins/ralph-wiggum/",
+      "plugins/security-guidance/",
+      "src/core/",
+      "src/desktop/"
+    ],
+    "readmes": [
+      "README.md",
+      "examples/mdm/README.md",
+      "examples/settings/README.md",
+      "plugins/README.md",
+      "plugins/agent-sdk-dev/README.md",
+      "plugins/claude-opus-4-5-migration/README.md",
+      "plugins/code-review/README.md",
+      "plugins/commit-commands/README.md",
+      "plugins/explanatory-output-style/README.md",
+      "plugins/feature-dev/README.md",
+      "plugins/frontend-design/README.md",
+      "plugins/hookify/README.md",
+      "plugins/learning-output-style/README.md",
+      "plugins/plugin-dev/README.md",
+      "plugins/pr-review-toolkit/README.md",
+      "plugins/ralph-wiggum/README.md"
+    ],
+    "manifests": [],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://anthropic.com/discord",
+      "https://claude.ai/install.ps1",
+      "https://claude.ai/install.sh",
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/overview",
+      "https://code.claude.com/docs/en/settings",
+      "https://code.claude.com/docs/en/settings#available-settings",
+      "https://code.claude.com/docs/en/settings#settings-files",
+      "https://code.claude.com/docs/en/setup",
+      "https://docs.claude.com/en/api/agent-sdk/examples",
+      "https://docs.claude.com/en/api/agent-sdk/overview",
+      "https://docs.claude.com/en/api/agent-sdk/python",
+      "https://docs.claude.com/en/api/agent-sdk/typescript",
+      "https://docs.claude.com/en/docs/claude-code/overview",
+      "https://docs.claude.com/en/docs/claude-code/plugins",
+      "https://docs.claude.com/en/docs/claude-code/plugins.md",
+      "https://docs.claude.com/en/docs/claude-code/sub-agents",
+      "https://ghuntley.com/ralph/",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices",
+      "https://www.anthropic.com/legal/commercial-terms"
+    ],
+    "featureEvidence": [
+      "- Replace the placeholder `PayloadUUID` and `PayloadOrganization` values in the `.mobileconfig` with your own (`uuidgen`)",
+      "- Before deploying to your fleet, test on a single machine and confirm `/status` lists the source under **Setting sources** — e.g. `Enterprise managed settings (plist)` on macOS or `Enterprise managed settings (HKLM)` on Windows",
+      "- Settings deployed this way sit at the top of the precedence order and cannot be overridden by users",
+      "- Consider merging snippets of the above examples to reach your desired configuration",
+      "- Settings files must be valid JSON",
+      "- Before deploying configuration files to your organization, test them locally by applying to `managed-settings.json`, `settings.json` or `settings.local.json`",
+      "- The `sandbox` property only applies to the `Bash` tool; it does not apply to other tools (like Read, Write, WebSearch, WebFetch, MCPs), hooks, or internal commands",
+      "- [Claude Code Documentation](https://docs.claude.com/en/docs/claude-code/overview)",
+      "- [Plugin System Documentation](https://docs.claude.com/en/docs/claude-code/plugins)",
+      "- [Agent SDK Documentation](https://docs.claude.com/en/api/agent-sdk/overview)"
+    ]
+  },
+  {
+    "folder": "Crisesfication1",
+    "name": "Crisesfication",
+    "description": "NEXT_PUBLIC_API_URL=http://localhost:8000",
+    "dependencies": [
+      "@tanstack/react-query",
+      "asyncpg",
+      "axios",
+      "clsx",
+      "fastapi",
+      "geopy",
+      "httpx",
+      "leaflet",
+      "next",
+      "numpy",
+      "passlib",
+      "pydantic",
+      "pydantic-settings",
+      "python-jose",
+      "python-multipart",
+      "react",
+      "react-dom",
+      "react-leaflet",
+      "redis",
+      "scikit-learn",
+      "sentry-sdk",
+      "sqlalchemy"
+    ],
+    "structure": [
+      "backend/",
+      "frontend/",
+      "infra/",
+      "scripts/",
+      "backend/api/",
+      "backend/ml/",
+      "frontend/mobile/",
+      "frontend/web/",
+      "infra/aws/",
+      "infra/docker/",
+      "infra/terraform/"
+    ],
+    "readmes": [
+      "README.md",
+      "frontend/mobile/README.md",
+      "frontend/web/README.md",
+      "infra/README.md",
+      "scripts/README.md"
+    ],
+    "manifests": [
+      "backend/api/pyproject.toml",
+      "backend/api/requirements.txt",
+      "backend/ml/pyproject.toml",
+      "backend/ml/requirements.txt",
+      "frontend/web/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- Flutter 3.x",
+      "- Dart 3.x",
+      "- **Dashboard** - Overview stats and quick actions",
+      "- **Incidents** - View, filter, and create incidents",
+      "- **Alerts** - Emergency alert management",
+      "- **Resources** - Resource tracking (ambulances, fire trucks, etc.)",
+      "- **Settings** - API configuration",
+      "- Dashboard: `/`",
+      "- Incidents: `/incidents`",
+      "- Alerts: `/alerts`"
+    ]
+  },
+  {
+    "folder": "eth",
+    "name": "🏗 Scaffold-ETH 2",
+    "description": "<a href=\"https://docs.scaffoldeth.io\">Documentation</a> |",
+    "dependencies": [
+      "@heroicons/react",
+      "@inquirer/password",
+      "@openzeppelin/contracts",
+      "@rainbow-me/rainbowkit",
+      "@react-native-async-storage/async-storage",
+      "@scaffold-ui/components",
+      "@scaffold-ui/debug-contracts",
+      "@scaffold-ui/hooks",
+      "@tanstack/react-query",
+      "@typechain/ethers-v6",
+      "blo",
+      "burner-connector",
+      "daisyui",
+      "dotenv",
+      "envfile",
+      "humanize-duration",
+      "kubo-rpc-client",
+      "next",
+      "next-nprogress-bar",
+      "next-themes",
+      "qrcode",
+      "qrcode.react",
+      "react",
+      "react-dom",
+      "react-hot-toast",
+      "usehooks-ts",
+      "viem",
+      "wagmi",
+      "zustand"
+    ],
+    "structure": [
+      "challenge-crowdfunding/",
+      "challenge-crowdfunding/packages/"
+    ],
+    "readmes": [
+      "challenge-crowdfunding/README.md"
+    ],
+    "manifests": [
+      "challenge-crowdfunding/package.json",
+      "challenge-crowdfunding/packages/hardhat/package.json",
+      "challenge-crowdfunding/packages/nextjs/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://classic.yarnpkg.com/en/docs/install/",
+      "https://dashboard.alchemy.com/",
+      "https://docs.scaffoldeth.io",
+      "https://docs.scaffoldeth.io/components/",
+      "https://docs.scaffoldeth.io/hooks/",
+      "https://docs.soliditylang.org/en/v0.8.9/contracts.html?highlight=receive#receive-ether-function",
+      "https://etherscan.io/myapikey",
+      "https://git-scm.com/downloads",
+      "https://nodejs.org/en/download/",
+      "https://scaffoldeth.io",
+      "https://sepolia-optimism.etherscan.io/",
+      "https://sepolia.etherscan.io/",
+      "https://solidity-by-example.org/",
+      "https://solidity-by-example.org/function-modifier/",
+      "https://speedrunethereum.com",
+      "https://t.me/joinchat/E6r91UFt4oMJlt01",
+      "https://t.me/joinchat/F7nCRK3kI93PoCOk",
+      "https://wagmi.sh/",
+      "https://yarnpkg.com/getting-started/install"
+    ],
+    "featureEvidence": [
+      "- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.",
+      "- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.",
+      "- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.",
+      "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.",
+      "- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.",
+      "- [Node (>= v20.18.3)](https://nodejs.org/en/download/)",
+      "- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))",
+      "- [Git](https://git-scm.com/downloads)",
+      "- Cursor: add `*` to a `.cursorignore` file in the root of your project",
+      "- VSCode: set `chat.disableAIFeatures` to `true` in `.vscode/settings.json` file"
+    ]
+  },
+  {
+    "folder": "F2",
+    "name": "Skin Lesion Photo MVP (Limited Scope)",
+    "description": "Research/demo MVP for **photo-based skin lesion classification** on the **HAM10000 (7 classes)** dataset.",
+    "dependencies": [
+      "fastapi",
+      "httpx",
+      "jinja2",
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "pillow",
+      "pytest",
+      "python-multipart",
+      "pyyaml",
+      "requests",
+      "scikit-learn",
+      "torch",
+      "torchvision",
+      "uvicorn"
+    ],
+    "structure": [
+      "app/",
+      "scripts/",
+      "src/",
+      "tests/",
+      "app/static/",
+      "app/templates/",
+      "src/skinmvp/"
+    ],
+    "readmes": [
+      "README.md"
+    ],
+    "manifests": [
+      "requirements.txt"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://challenge.isic-archive.com/data/#2018",
+      "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/DBW86T"
+    ],
+    "featureEvidence": [
+      "- Dataset: HAM10000 (7 classes: `akiec, bcc, bkl, df, mel, nv, vasc`)",
+      "- Model: pretrained `efficientnet_b0` (torchvision), fine-tuned with class-weighted loss",
+      "- Metrics: accuracy, macro/weighted F1, per-class report, confusion matrix",
+      "- Serving: FastAPI + simple web UI for image upload",
+      "- Safety/UX guardrails: prominent disclaimer + abstain on low confidence / high-entropy predictions (OOD/uncertainty proxy)",
+      "- Harvard Dataverse: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/DBW86T",
+      "- ISIC 2018 / ISIC Archive: https://challenge.isic-archive.com/data/#2018",
+      "- `artifacts/best_model.pt`",
+      "- `artifacts/metrics.json` (accuracy/F1/report/confusion matrix values)",
+      "- `artifacts/confusion_matrix.png`"
+    ]
+  },
+  {
+    "folder": "ff",
+    "name": "Forge in Fire",
+    "description": "Single-player browser forging prototype built with Next.js App Router, TypeScript, React Three Fiber, drei, three, Zustand, and Web Audio. Shape a procedural steel bar, quench it, grind an edge, and save the result as a recipe JSON file.",
+    "dependencies": [
+      "@react-three/drei",
+      "@react-three/fiber",
+      "@react-three/postprocessing",
+      "next",
+      "react",
+      "react-dom",
+      "three",
+      "zustand"
+    ],
+    "structure": [
+      "public/",
+      "src/",
+      "public/textures/",
+      "src/app/",
+      "src/components/",
+      "src/lib/",
+      "src/store/",
+      "src/visual/"
+    ],
+    "readmes": [
+      "README.md"
+    ],
+    "manifests": [
+      "package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- Left mouse button: hold on the bar to charge a hammer strike, or press on the wheel contact to grind",
+      "- R: reheat the bar",
+      "- F: flip the bar, so the hammer compresses width instead of thickness",
+      "- Shift plus release: planish instead of striking, smoothing lumps",
+      "- T: toggle the top-down target view during forging",
+      "- Q: dip the bar in the selected quench bath",
+      "- D: cool the blade during grinding",
+      "- Right mouse button: orbit the camera",
+      "- `deform.ts`: workability based on temperature, tapering, flipping, planishing, elongation, cooling, reheating, burn, and shape roughness",
+      "- `quench.ts`: hardness, brittleness, warp, and crack risk from temperature, temperature unevenness, bath, and material"
+    ]
+  },
+  {
+    "folder": "Final",
+    "name": "Explainable ML for Preservative Neuronal-Cytotoxicity Screening (Proxy Models)",
+    "description": "Final-year CSE project (KSR College of Engineering). This repo builds a reproducible screening pipeline and FastAPI demo for proxy neurotoxicity-related endpoints. It is not a cosmetic safety or regulatory decision system.",
+    "dependencies": [
+      "PyYAML",
+      "fastapi",
+      "httpx",
+      "imbalanced-learn",
+      "joblib",
+      "lightgbm",
+      "matplotlib",
+      "numpy",
+      "optuna",
+      "pandas",
+      "pubchempy",
+      "pydantic",
+      "pytest",
+      "python-multipart",
+      "rapidfuzz",
+      "rdkit",
+      "scikit-learn",
+      "scipy",
+      "shap",
+      "statsmodels",
+      "tqdm",
+      "uvicorn",
+      "xgboost"
+    ],
+    "structure": [
+      "app/",
+      "paper-orchestra/",
+      "scripts/",
+      "src/",
+      "tests/",
+      "app/services/",
+      "app/static/",
+      "app/tests/",
+      "paper-orchestra/assets/",
+      "paper-orchestra/autoraters/",
+      "paper-orchestra/frontend/",
+      "paper-orchestra/inputs/",
+      "paper-orchestra/inputs_pico/",
+      "paper-orchestra/methods/",
+      "paper-orchestra/outputs/",
+      "paper-orchestra/templates/",
+      "paper-orchestra/texlive/",
+      "paper-orchestra/utils/"
+    ],
+    "readmes": [
+      "README.md",
+      "paper-orchestra/README.md",
+      "paper-orchestra/frontend/README.md"
+    ],
+    "manifests": [
+      "requirements.txt",
+      "paper-orchestra/requirements.txt"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- No public preservative-neurotoxicity dataset is used as ground truth.",
+      "- Labels used: Tox21 `SR-MMP` (primary proxy), Tox21 `SR-ARE` (secondary proxy), `BBBP` (permeability context only), `ClinTox` (clinical toxicity proxy). See `results/tables/data_summary.csv`.",
+      "- Kan et al. 2021 (Regul Toxicol Pharmacol 119:104815) is the closest prior work for neuronal cytotoxicity; always treat as \"neuronal cytotoxicity\" endpoint context, not general neurotoxicity.",
+      "- Data/leakage: `results/tables/data_summary.csv`, `results/tables/leakage_check_summary.csv`.",
+      "- Main metrics: `results/tables/final_test_all_models.csv`, `results/tables/final_model_summary_mean_std.csv`.",
+      "- Imbalance/stacking: `results/tables/phase4_imbalance_summary.csv`, `results/tables/phase4_stacking_summary.csv`.",
+      "- Semi-supervised: `results/tables/semi_supervised_safe_comparison.csv`, `results/tables/semi_supervised_safe_rounds.csv`.",
+      "- Explainability/calibration/AD: `results/tables/shap_top20_all.csv`, `results/tables/calibration_summary.csv`, `results/tables/ad_coverage.csv`.",
+      "- Preservative demo (not safety): `results/tables/preservative_demo_predictions.csv` (53 rows, explicit disclaimer/condition).",
+      "- Significance: `results/tables/significance_phase8.csv`."
+    ]
+  },
+  {
+    "folder": "final 333",
+    "name": "Skin sensitization on held-out chemical clusters",
+    "description": "This study tests whether auxiliary assay learning improves SMILES-based LLNA",
+    "dependencies": [
+      "PyYAML",
+      "cloudpickle",
+      "et_xmlfile",
+      "joblib",
+      "lightgbm",
+      "narwhals",
+      "numpy",
+      "openpyxl",
+      "pandas",
+      "pillow",
+      "python-dateutil",
+      "rdkit",
+      "scikit-learn",
+      "scipy",
+      "threadpoolctl",
+      "tzdata",
+      "xgboost"
+    ],
+    "structure": [
+      "colab/",
+      "config/",
+      "final333-colab/",
+      "paper/",
+      "src/",
+      "tests/",
+      "final333-colab/colab/",
+      "final333-colab/config/",
+      "final333-colab/paper/",
+      "final333-colab/src/",
+      "final333-colab/tests/",
+      "paper/templates/"
+    ],
+    "readmes": [
+      "README.md",
+      "final333-colab/README.md"
+    ],
+    "manifests": [
+      "requirements.txt",
+      "final333-colab/requirements.txt"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://doi.org/10.1021/acs.chemrestox.0c00253.s001",
+      "https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/testing-of-chemicals/annex-2-reference-data-matrix-and-comparison-supporting-document-to-test-guideline-497.xlsx"
+    ],
+    "featureEvidence": [
+      "- `config/study.yaml` records model settings and seeds.",
+      "- `results/predictions/all_oof.csv` stores matched held-out predictions for all arms.",
+      "- `results/tables/` stores pooled, per-fold and similarity-band metrics, and paired intervals.",
+      "- `results/figures/` contains PNG and PDF versions of the dataset flow, reliability and similarity plots.",
+      "- The submission Markdown under `paper/` is rendered after cross-source evaluation. Its prose and references are maintained in `paper/templates/`.",
+      "- `paper/related_work.md` documents prior work and the study comparison.",
+      "- `config/study.yaml` records model settings and seeds.",
+      "- `results/predictions/all_oof.csv` stores matched held-out predictions for all arms.",
+      "- `results/tables/` stores pooled, per-fold and similarity-band metrics, and paired intervals.",
+      "- `results/figures/` contains PNG and PDF versions of the dataset flow, reliability and similarity plots."
+    ]
+  },
+  {
+    "folder": "FInal year project",
+    "name": "Explainable SMOTE–XGBoost for preservative neurotoxicity screening",
+    "description": "Data collection has started. `data/preservative_candidates.csv` contains 18 sourced chemical identities, **not toxicity labels**. The list is a starter subset, not a complete inventory. Historical ASEAN entries establish candidate relevance only; they do not establish current legal permission or safety.",
+    "dependencies": [
+      "imbalanced-learn",
+      "joblib",
+      "matplotlib",
+      "numpy",
+      "openpyxl",
+      "pandas",
+      "rdkit",
+      "scikit-learn",
+      "shap",
+      "xgboost"
+    ],
+    "structure": [
+      "docs/",
+      "reports/",
+      "scripts/"
+    ],
+    "readmes": [
+      "README.md"
+    ],
+    "manifests": [
+      "requirements.txt"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- `data/sources.csv`: source register and retrieval status.",
+      "- `data/preservative_candidates.csv`: initial identity list with source references.",
+      "- `data/templates/curated_endpoint.csv`: schema for reviewed experimental records.",
+      "- `scripts/collect.ps1`: downloads source workbooks, records checksums and failures; requires no Python.",
+      "- `scripts/inspect_sources.py`: inventories sheets, columns and dimensions without assuming label meaning.",
+      "- `scripts/prepare.py`: validates reviewed records, standardizes structures, excludes conflicts and creates descriptors and scaffold groups.",
+      "- `scripts/train.py`: scaffold-separated development benchmark with training-fold SMOTE and SHAP output. Requires curated data first.",
+      "- `docs/protocol.md`: endpoint decisions and validation plan."
+    ]
+  },
+  {
+    "folder": "GOA",
+    "name": "Frame in Goa — HH Goa 2026",
+    "description": "Upload a photo, pick a format (branded frame or builder ID card), tweak it, download the PNG, and share to X with a pre-filled caption + `#FrameInGoa`.",
+    "dependencies": [
+      "express"
+    ],
+    "structure": [
+      "public/",
+      "public/fonts/",
+      "public/u/"
+    ],
+    "readmes": [
+      "README.md"
+    ],
+    "manifests": [
+      "package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- **Two formats**: 1080×1080 branded PFP frame, 1080×1350 builder ID card",
+      "- **Drag to reposition** the photo, **pinch/zoom** on mobile or slider on desktop",
+      "- **Smart crop**: uses the browser FaceDetector when available, otherwise focuses the upper third",
+      "- **HEIC support** (iPhone photos) decoded in-browser via vendored heic2any",
+      "- **Download real PNG** or **copy to clipboard**",
+      "- **Share to X**: pre-filled tweet, and the share page's OG image is the actual generated graphic",
+      "- **Builder title generator** with keyword matching + random shuffle",
+      "- On-brand design matching hhgoa.com (Imbue + Victor Mono, `#0b6839` / `#fee101` / `#ff0080`)",
+      "- Uploaded PNGs live in `public/u/` (capped at 3000 files, oldest evicted). On ephemeral filesystems (Render free, Railway) they reset on redeploy — fine for a demo.",
+      "- The OG image for the landing page is served at `/og-default.png`; the server injects the absolute URL at request time."
+    ]
+  },
+  {
+    "folder": "GOA-2",
+    "name": "GOA-2",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [
+      "accelerate",
+      "aiofiles",
+      "anthropic",
+      "chromadb",
+      "fastapi",
+      "httpx",
+      "langchain-core",
+      "langgraph",
+      "librosa",
+      "nli-model",
+      "numpy",
+      "openai",
+      "prometheus-client",
+      "pydantic",
+      "pydantic-settings",
+      "pytest",
+      "pytest-asyncio",
+      "pytest-cov",
+      "python-dotenv",
+      "python-json-logger",
+      "qdrant-client",
+      "rank-bm25",
+      "scikit-learn",
+      "sentence-transformers",
+      "soundfile",
+      "structlog",
+      "torch",
+      "transformers",
+      "uvicorn"
+    ],
+    "structure": [
+      "rag_voice/",
+      "rag_voice/api/",
+      "rag_voice/config/",
+      "rag_voice/core/",
+      "rag_voice/frontend/",
+      "rag_voice/guardrails/",
+      "rag_voice/harness/",
+      "rag_voice/retrieval/",
+      "rag_voice/stt/",
+      "rag_voice/tests/"
+    ],
+    "readmes": [],
+    "manifests": [
+      "rag_voice/requirements.txt"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "Hostel-Mess-Attendance",
+    "name": "🏠 Hostel Mess Attendance",
+    "description": "A full-stack web app for tracking student meal attendance and food preferences. Students mark whether they will attend breakfast, lunch, or dinner each day, pick the food items they want (to cut food waste), or mark themselves absent per meal. Admins get a live meal-plan summary, daily history, charts, and CSV/PDF exports.",
+    "dependencies": [
+      "chart.js",
+      "flask",
+      "fpdf2",
+      "framer-motion",
+      "python-dotenv",
+      "react",
+      "react-dom",
+      "react-router-dom"
+    ],
+    "structure": [
+      "frontend/",
+      "frontend/src/"
+    ],
+    "readmes": [
+      "README.md"
+    ],
+    "manifests": [
+      "requirements.txt",
+      "frontend/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- ✅ **Meal attendance tracking** for breakfast, lunch, and dinner",
+      "- 🔒 **Duplicate marking prevented** per student, meal, and day",
+      "- 🍽️ **Per-day food menus** that admins can edit for each meal",
+      "- 🥘 **Food selection**: students pick the items they want per meal (or leave it empty for \"no preference\")",
+      "- 🚫 **Per-meal absence marking** so admins know not to prepare for absent students",
+      "- 📊 **Live meal plan** on the admin dashboard (auto-refreshes every 5 seconds) with aggregated food counts, present/absent lists, and per-student selections",
+      "- 📈 **7-day trend chart** using Chart.js (admin)",
+      "- 🧾 **CSV and PDF export** for any date (admin)",
+      "- 🔔 **Meal reminders** via browser notifications",
+      "- 🎨 **Modern UI** with animated gradient background, fully responsive"
+    ]
+  },
+  {
+    "folder": "ICT_backend",
+    "name": "ICT_backend",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [],
+    "structure": [],
+    "readmes": [],
+    "manifests": [],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "jarvis",
+    "name": "jarvis",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [
+      "numpy",
+      "pyaudio",
+      "pygetwindow",
+      "pyvda",
+      "pywin32"
+    ],
+    "structure": [],
+    "readmes": [],
+    "manifests": [
+      "requirements.txt"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "JAVACSR",
+    "name": "JAVACSR",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [],
+    "structure": [],
+    "readmes": [],
+    "manifests": [],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "MAX V 5.O",
+    "name": "Tutorial: MAX-5.0",
+    "description": "MAX-5.0 is an advanced **AI assistant** designed to seamlessly interact with your computer. It features a *futuristic visual interface* and a central **AI Orchestrator** that acts as its \"brain,\" understanding your requests and deciding the best course of action. It can perform a wide range of practical operations using its specialized *Toolset*, manage complex multi-step projects with its *Agent Task Management* system, and remember your preferences through *Long-Term Memory* for personalized i",
+    "dependencies": [
+      "pywinauto"
+    ],
+    "structure": [
+      "actions/",
+      "agent/",
+      "config/",
+      "core/",
+      "memory/"
+    ],
+    "readmes": [
+      "readme.md"
+    ],
+    "manifests": [
+      "requirements.txt"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://www.google.com/search?q={encoded_query}"
+    ],
+    "featureEvidence": [
+      "*   **See MAX's current status:** Is it listening, speaking, or thinking hard?",
+      "*   **Follow your conversation:** Keep track of what you've said and what MAX has responded.",
+      "*   **Give MAX commands:** Type out instructions for MAX to follow.",
+      "*   The conversation log will immediately show: \"You: What time is it?\"",
+      "*   MAX's status will change from `LISTENING` to `PROCESSING` or `THINKING`. The visual animations will adjust to reflect this.",
+      "*   After a moment, MAX's status will change to `SPEAKING`, and its \"face\" might pulse more vividly.",
+      "*   MAX's response, e.g., \"MAX: The current time is 10:30 AM,\" will appear in the conversation log.",
+      "*   Finally, MAX will likely return to `LISTENING`, ready for your next command.",
+      "- Always use the correct tool. Never simulate or guess results.",
+      "- Call each tool EXACTLY ONCE. Never retry a successful action."
+    ]
+  },
+  {
+    "folder": "newproj",
+    "name": "newproj",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [
+      "Mako",
+      "MarkupSafe",
+      "PyYAML",
+      "Pygments",
+      "SQLAlchemy",
+      "alembic",
+      "certifi",
+      "charset-normalizer",
+      "cloudpickle",
+      "colorama",
+      "colorlog",
+      "contourpy",
+      "cycler",
+      "fonttools",
+      "idna",
+      "imbalanced-learn",
+      "iniconfig",
+      "joblib",
+      "kiwisolver",
+      "lightgbm",
+      "matplotlib",
+      "narwhals",
+      "numpy",
+      "optuna",
+      "packaging",
+      "pandas",
+      "pillow",
+      "pluggy",
+      "pyparsing",
+      "pytest",
+      "python-dateutil",
+      "rdkit",
+      "requests",
+      "scikit-learn",
+      "scipy",
+      "shap",
+      "sklearn-compat",
+      "slicer",
+      "threadpoolctl",
+      "tqdm",
+      "typing_extensions",
+      "tzdata",
+      "urllib3",
+      "xgboost"
+    ],
+    "structure": [
+      "scripts/",
+      "src/",
+      "tests/"
+    ],
+    "readmes": [],
+    "manifests": [
+      "requirements.txt"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "pf",
+    "name": "pf",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [],
+    "structure": [],
+    "readmes": [],
+    "manifests": [],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "Review benchmark system",
+    "name": "Review benchmark system",
+    "description": "TODO: Add a verified project description.",
+    "dependencies": [],
+    "structure": [],
+    "readmes": [],
+    "manifests": [],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": []
+  },
+  {
+    "folder": "S2.O",
+    "name": "Crisesfication",
+    "description": "NEXT_PUBLIC_API_URL=http://localhost:8000",
+    "dependencies": [
+      "@tanstack/react-query",
+      "asyncpg",
+      "axios",
+      "clsx",
+      "fastapi",
+      "geopy",
+      "httpx",
+      "leaflet",
+      "next",
+      "numpy",
+      "passlib",
+      "pydantic",
+      "pydantic-settings",
+      "python-jose",
+      "python-multipart",
+      "react",
+      "react-dom",
+      "react-leaflet",
+      "redis",
+      "scikit-learn",
+      "sentry-sdk",
+      "sqlalchemy"
+    ],
+    "structure": [
+      "backend/",
+      "frontend/",
+      "infra/",
+      "scripts/",
+      "backend/api/",
+      "backend/ml/",
+      "frontend/mobile/",
+      "frontend/web/",
+      "infra/aws/",
+      "infra/docker/",
+      "infra/terraform/"
+    ],
+    "readmes": [
+      "README.md",
+      "frontend/mobile/README.md",
+      "frontend/web/README.md",
+      "infra/README.md",
+      "scripts/README.md"
+    ],
+    "manifests": [
+      "backend/api/pyproject.toml",
+      "backend/api/requirements.txt",
+      "backend/ml/pyproject.toml",
+      "backend/ml/requirements.txt",
+      "frontend/web/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- Flutter 3.x",
+      "- Dart 3.x",
+      "- **Dashboard** - Overview stats and quick actions",
+      "- **Incidents** - View, filter, and create incidents",
+      "- **Alerts** - Emergency alert management",
+      "- **Resources** - Resource tracking (ambulances, fire trucks, etc.)",
+      "- **Settings** - API configuration",
+      "- Dashboard: `/`",
+      "- Incidents: `/incidents`",
+      "- Alerts: `/alerts`"
+    ]
+  },
+  {
+    "folder": "sentinel",
+    "name": "Sentinel — Audience Intelligence",
+    "description": "An AI-driven social media analytics framework. It collects public conversations, then uses an LLM and graph analysis to answer four questions about an audience:",
+    "dependencies": [
+      "cors",
+      "express",
+      "graphology",
+      "graphology-communities-louvain",
+      "graphology-metrics",
+      "groq-sdk",
+      "react",
+      "react-dom",
+      "react-force-graph-2d",
+      "react-router-dom",
+      "recharts",
+      "telegram"
+    ],
+    "structure": [
+      "backend/",
+      "frontend/",
+      "backend/src/",
+      "frontend/src/"
+    ],
+    "readmes": [
+      "README.md"
+    ],
+    "manifests": [
+      "backend/package.json",
+      "frontend/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://api.groq.com/openai/v1/models`",
+      "https://console.groq.com/docs/models",
+      "https://console.groq.com/keys",
+      "https://my.telegram.org",
+      "https://t.me/groupname`",
+      "https://t.me/name"
+    ],
+    "featureEvidence": [
+      "- **Public groups are best** — that is where followers actually write.",
+      "- Adding a **broadcast channel** automatically adds its linked **discussion group** (if it has one), because channel posts alone contain no audience text.",
+      "- Private invite links (`t.me/+…`) are not supported.",
+      "- **Write side (background pipeline)** — collects messages and enriches them with LLM labels. Incremental, idempotent, rate-limit aware. Results are stored in columns of the same tables.",
+      "- **Read side (per request)** — the dashboard endpoints compute aggregates, trends, forecasts and graph metrics on the fly from SQLite for the selected source + time range. No LLM calls except the optional AI briefing.",
+      "- First run: newest `BACKFILL_LIMIT` messages within `BACKFILL_DAYS`.",
+      "- Later runs: only messages with id > `last_message_id`.",
+      "- Authors use **raw** peer ids (`tg:<id>`). Telegram's \"marked\" channel ids (`-100…`) are deliberately not used so forwards and posts by the same channel map to one node.",
+      "- Each source gets one discovery pass the first time it has ≥10 messages (so a busy source can't crowd out a quiet one).",
+      "- Every 6 h, new messages from all sources are checked for *new* themes (max 3 per refresh, 24 total). `created_at` records when a theme emerged; the UI marks topics found after the initial pass as **new**."
+    ]
+  },
+  {
+    "folder": "Skeduler_",
+    "name": "📅 Skeduler",
+    "description": "│   ├── app.py                 # Main Flask application",
+    "dependencies": [
+      "Flask",
+      "Jinja2",
+      "MarkupSafe",
+      "Werkzeug",
+      "absl-py",
+      "axios",
+      "bcrypt",
+      "blinker",
+      "click",
+      "colorama",
+      "et_xmlfile",
+      "flask-cors",
+      "flask-jwt-extended",
+      "gsap",
+      "immutabledict",
+      "itsdangerous",
+      "lenis",
+      "numpy",
+      "openpyxl",
+      "ortools",
+      "pandas",
+      "protobuf",
+      "python-dateutil",
+      "pytz",
+      "react",
+      "react-dom",
+      "react-icons",
+      "react-router-dom",
+      "six",
+      "typing_extensions",
+      "tzdata",
+      "xlsx"
+    ],
+    "structure": [
+      "backend/",
+      "skeduler/",
+      "backend/uploads/",
+      "skeduler/PageStyles/",
+      "skeduler/public/",
+      "skeduler/src/"
+    ],
+    "readmes": [
+      "README.md",
+      "skeduler/README.md"
+    ],
+    "manifests": [
+      "backend/requirements.txt",
+      "skeduler/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://babeljs.io/",
+      "https://oxc.rs",
+      "https://react.dev/learn/react-compiler/installation",
+      "https://skeduler-git-development-ananthunarashimmans-projects.vercel.app",
+      "https://swc.rs/",
+      "https://typescript-eslint.io",
+      "https://vite.dev/guide/rolldown"
+    ],
+    "featureEvidence": [
+      "- **Automated Timetable Generation**: Upload Excel files and generate optimized schedules using Google OR-Tools CP-SAT solver",
+      "- **Smart Constraint Management**: Handles complex scheduling rules including labs, tutorials, integrated labs, and lectures",
+      "- **Staff Conflict Resolution**: Automatically prevents teacher double-booking across multiple classes",
+      "- **Elective Synchronization**: Groups elective subjects to ensure simultaneous scheduling",
+      "- **Merged Class Support**: Links VI_SEM A & B sections for shared subjects",
+      "- **Excel File Upload**: Parse and process department timetable data",
+      "- **Interactive Preview**: View generated schedules before saving",
+      "- **Multiple Class Scheduling**: Generate timetables for all semesters simultaneously",
+      "- **Personalized Dashboard**: Teachers can view their individual schedules",
+      "- **Profile Management**: View and update personal information"
+    ]
+  },
+  {
+    "folder": "Solution",
+    "name": "Crisesfication",
+    "description": "NEXT_PUBLIC_API_URL=http://localhost:8000",
+    "dependencies": [
+      "@tanstack/react-query",
+      "asyncpg",
+      "axios",
+      "clsx",
+      "fastapi",
+      "geopy",
+      "httpx",
+      "leaflet",
+      "next",
+      "numpy",
+      "passlib",
+      "pydantic",
+      "pydantic-settings",
+      "python-jose",
+      "python-multipart",
+      "react",
+      "react-dom",
+      "react-leaflet",
+      "redis",
+      "scikit-learn",
+      "sentry-sdk",
+      "sqlalchemy"
+    ],
+    "structure": [
+      "backend/",
+      "frontend/",
+      "infra/",
+      "scripts/",
+      "backend/api/",
+      "backend/ml/",
+      "frontend/mobile/",
+      "frontend/web/",
+      "infra/aws/",
+      "infra/docker/",
+      "infra/terraform/"
+    ],
+    "readmes": [
+      "README.md",
+      "frontend/mobile/README.md",
+      "frontend/web/README.md",
+      "infra/README.md",
+      "scripts/README.md"
+    ],
+    "manifests": [
+      "backend/api/pyproject.toml",
+      "backend/api/requirements.txt",
+      "backend/ml/pyproject.toml",
+      "backend/ml/requirements.txt",
+      "frontend/web/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- Flutter 3.x",
+      "- Dart 3.x",
+      "- **Dashboard** - Overview stats and quick actions",
+      "- **Incidents** - View, filter, and create incidents",
+      "- **Alerts** - Emergency alert management",
+      "- **Resources** - Resource tracking (ambulances, fire trucks, etc.)",
+      "- **Settings** - API configuration",
+      "- Dashboard: `/`",
+      "- Incidents: `/incidents`",
+      "- Alerts: `/alerts`"
+    ]
+  },
+  {
+    "folder": "SpringFest",
+    "name": "Spring Fest 2k26",
+    "description": "Event registration site for Spring Fest 2k26 — a React (Vite) frontend and a FastAPI backend, using Firebase Auth + Firestore, with Razorpay for paid events.",
+    "dependencies": [
+      "@gsap/react",
+      "@radix-ui/react-alert-dialog",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-popover",
+      "@radix-ui/react-slot",
+      "chart.js",
+      "class-variance-authority",
+      "clsx",
+      "compression",
+      "cors",
+      "dotenv",
+      "exceljs",
+      "express",
+      "firebase",
+      "firebase-admin",
+      "gsap",
+      "html5-qrcode",
+      "lucide-react",
+      "motion",
+      "multer",
+      "next",
+      "qrcode",
+      "razorpay",
+      "react",
+      "react-chartjs-2",
+      "react-dom",
+      "tailwind-merge"
+    ],
+    "structure": [
+      "backend/",
+      "web/",
+      "backend/auth/",
+      "backend/config/",
+      "backend/controllers/",
+      "backend/middleware/",
+      "backend/routes/",
+      "backend/scripts/",
+      "backend/services/",
+      "backend/utils/",
+      "web/app/",
+      "web/public/",
+      "web/src/"
+    ],
+    "readmes": [
+      "README.md"
+    ],
+    "manifests": [
+      "package.json",
+      "backend/package.json",
+      "web/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [
+      "https://console.cloud.google.com/iam-admin/iam"
+    ],
+    "featureEvidence": [
+      "- Node.js 18+",
+      "- Python 3.11+ (developed on 3.14)",
+      "- A Firebase project",
+      "- **Firestore is backend-only.** The browser never reads or writes it directly; everything goes through the API using the Admin SDK."
+    ]
+  },
+  {
+    "folder": "Sympo",
+    "name": "FECTRA Symposium Website",
+    "description": "Department technical symposium landing site with registration, Razorpay payments, and automated e-ticket delivery for the FECTRA Association.",
+    "dependencies": [
+      "cors",
+      "dotenv",
+      "express",
+      "nodemailer",
+      "pdf-lib",
+      "qrcode",
+      "razorpay",
+      "react",
+      "react-dom",
+      "react-router-dom"
+    ],
+    "structure": [
+      "backend/",
+      "frontend/",
+      "backend/src/",
+      "frontend/public/",
+      "frontend/src/"
+    ],
+    "readmes": [
+      "README.md"
+    ],
+    "manifests": [
+      "backend/package.json",
+      "frontend/package.json"
+    ],
+    "screenshots": [],
+    "urlsMentioned": [],
+    "featureEvidence": [
+      "- Frontend: React 18 + Vite 8 + Tailwind CSS + react-router-dom",
+      "- Backend: Node.js + Express",
+      "- Payments: Razorpay (server-side order creation + HMAC signature verification)",
+      "- E-tickets: pdf-lib PDF generation with embedded QR (qrcode)",
+      "- Email: Nodemailer over SMTP",
+      "- Storage is an in-memory store today. Swap `backend/src/store.js` for MongoDB (Mongoose) or PostgreSQL (Prisma) to survive restarts.",
+      "- Serve the SPA from the Express app or a reverse proxy so `/api` and routes like `/payment-success` work on one domain.",
+      "- Set real Razorpay test-mode keys first, then live keys after a payment succeeds in test mode.",
+      "- Exact spelling of \"Paper Bestoval\" (assumed \"Paper Presentation\").",
+      "- Event date, time, and venue (currently placeholders in `frontend/src/data/siteData.js` and `backend/.env`)."
+    ]
+  },
+  {
+    "folder": "TVK",
+    "name": "TVK Ward Complaint Portal",
+    "description": "Public complaint system for the Arisipalayam ward (Arisipalayam, Salem), Tamil-first UI with an English toggle. **Built against Next.js 16 — read the bundled docs in `node_modules/next/dist/docs/` before editing.**",
+    "dependencies": [
+      "@supabase/server",
+      "@supabase/ssr",
+      "@supabase/supabase-js",
+      "browser-image-compression",
+      "clsx",
+      "motion",
+      "next",
+      "next-intl",
+      "react",
+      "react-dom",
+      "sonner",
+      "tailwind-merge",
+      "zod"
+    ],
+    "structure": [
+      "app/",
+      "components/",
+      "db/",
+      "docs/",
+      "i18n/",
+      "lib/",
+      "messages/",
+      "public/",
+      "screenshots/",
+      "scripts/",
+      "supabase/",
+      "app/[locale]/",
+      "app/api/",
+      "components/admin/",
+      "components/ui/",
+      "db/migrations/",
+      "docs/superpowers/",
+      "lib/sms/",
+      "lib/supabase/",
+      "supabase/migrations/"
+    ],
+    "readmes": [
+      "README.md",
+      "docs/README-2026-11-29.md"
+    ],
+    "manifests": [
+      "package.json"
+    ],
+    "screenshots": [
+      "screenshots/auth_en__admin__complaints.png",
+      "screenshots/auth_en__admin__dashboard.png",
+      "screenshots/auth_en__superadmin__admins.png",
+      "screenshots/auth_en__superadmin__analytics.png",
+      "screenshots/auth_en__superadmin__dashboard.png",
+      "screenshots/auth_en__superadmin__escalations.png",
+      "screenshots/auth_en__superadmin__reports.png",
+      "screenshots/auth_en__superadmin__wards.png",
+      "screenshots/auth_en__zonal__complaints.png",
+      "screenshots/auth_en__zonal__dashboard.png",
+      "screenshots/auth_en__zonal__escalations.png",
+      "screenshots/auth_ta__admin__complaints.png",
+      "screenshots/auth_ta__admin__dashboard.png",
+      "screenshots/auth_ta__superadmin__admins.png",
+      "screenshots/auth_ta__superadmin__analytics.png",
+      "screenshots/auth_ta__superadmin__dashboard.png",
+      "screenshots/auth_ta__superadmin__escalations.png",
+      "screenshots/auth_ta__superadmin__reports.png",
+      "screenshots/auth_ta__superadmin__wards.png",
+      "screenshots/auth_ta__zonal__complaints.png"
+    ],
+    "urlsMentioned": [
+      "https://supabase.com",
+      "https://tvk-ariyappampalayam.vercel.app/`"
+    ],
+    "featureEvidence": [
+      "- Next 16: `middleware` is renamed to `proxy.ts` (export `proxy`). Request APIs (`params`, `cookies`) are async only.",
+      "- Env vars live in `.env.local` — copy from `.env.local.example`.",
+      "- All complaint storage, staff authentication, analytics, and realtime subscriptions run directly against Supabase (no mock/dev store).",
+      "- SMS goes through an adapter in `lib/sms/index.ts`. Default provider logs to the console; `SMS_PROVIDER=msg91` enables real sends. DLT template registration is required before production SMS.",
+      "- Row-level security is the enforcement layer. Ward admins physically cannot read other wards' rows (`ward_id = admin_ward_id()`), even with a crafted API call.",
+      "- Public tracking goes through the `SECURITY DEFINER` function `track_complaint_search` — citizens never get direct SELECT access to `complaints`.",
+      "- No service-role key ever reaches the browser. Photos live in a private bucket served by signed URLs.",
+      "- `npx tsc --noEmit` — typecheck",
+      "- No `public.wards`, `public.zones`, `public.users`, or `public.complaints` tables.",
+      "- No `_applied_migrations` table."
+    ]
+  }
+]

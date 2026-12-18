@@ -1,0 +1,351 @@
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import type { Terminal } from './terminal';
+
+export function createScene(host: HTMLElement, terminal: Terminal): () => void {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const renderer = new THREE.WebGLRenderer({
+    alpha: true,
+    antialias: true,
+    powerPreference: 'low-power',
+  });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  host.append(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  const target = new THREE.Vector3(0, 0.8, 0.25);
+  camera.position.set(6, 4.1, 11);
+  scene.add(new THREE.HemisphereLight(0xfff9e9, 0x65765d, 3));
+  const light = new THREE.DirectionalLight(0xfff1d6, 5);
+  light.position.set(-4, 8, 6);
+  light.castShadow = true;
+  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.camera.left = -6;
+  light.shadow.camera.right = 6;
+  light.shadow.camera.top = 6;
+  light.shadow.camera.bottom = -6;
+  scene.add(light);
+  const rim = new THREE.DirectionalLight(0xe6f7ec, 2);
+  rim.position.set(5, 3, -3);
+  scene.add(rim);
+  const body = new THREE.Group();
+  body.rotation.y = -0.13;
+  scene.add(body);
+  const cream = new THREE.MeshStandardMaterial({ color: 0xcfc7ae, roughness: 0.72 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x3a4036, roughness: 0.8 });
+  const keyMat = new THREE.MeshStandardMaterial({ color: 0x817f6b, roughness: 0.7 });
+  const orange = new THREE.MeshStandardMaterial({ color: 0xb65b36, roughness: 0.65 });
+  const materials: THREE.Material[] = [cream, dark, keyMat, orange];
+  function box(
+    w: number,
+    h: number,
+    d: number,
+    x: number,
+    y: number,
+    z: number,
+    mat: THREE.Material = cream,
+    r = 0.08,
+  ) {
+    const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    body.add(mesh);
+    return mesh;
+  }
+  // Original cabinet silhouette, bevelled surfaces and a separate sloping keyboard deck.
+  box(4.35, 3.35, 2.35, 0, 1.55, -0.1, cream, 0.18);
+  box(3.86, 2.83, 0.18, 0, 1.72, 1.12, dark, 0.16);
+  box(3.52, 2.48, 0.14, 0, 1.77, 1.23, cream, 0.14);
+  box(3.24, 2.22, 0.13, 0, 1.8, 1.32, dark, 0.12);
+  box(4.55, 0.4, 3.8, 0, -0.38, 0.7, cream, 0.12);
+  const deck = box(4.22, 0.14, 1.78, 0, -0.12, 1.53, dark, 0.08);
+  deck.rotation.x = 0.12;
+  const keys: THREE.Mesh[] = [];
+  const keyMap = new Map<string, THREE.Mesh>();
+  const rows = ['1234567890-=', 'qwertyuiop[]', "asdfghjkl;'", 'zxcvbnm,./'];
+  rows.forEach((row, r) =>
+    Array.from(row).forEach((char, c) => {
+      const mesh = box(
+        0.275,
+        0.16,
+        0.29,
+        -1.83 + c * 0.325 + r * 0.04,
+        0.03 - r * 0.035,
+        0.93 + r * 0.35,
+        c === 0 && r === 3 ? orange : keyMat,
+        0.035,
+      );
+      mesh.rotation.x = 0.12;
+      keys.push(mesh);
+      keyMap.set(char, mesh);
+      const label = document.createElement('canvas');
+      label.width = 64;
+      label.height = 64;
+      const ctx = label.getContext('2d')!;
+      ctx.fillStyle = '#e5e0cb';
+      ctx.font = '28px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(char.toUpperCase(), 32, 39);
+      const texture = new THREE.CanvasTexture(label);
+      const mat = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+      materials.push(mat);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.22), mat);
+      face.rotation.x = -Math.PI / 2 + 0.12;
+      face.position.y = 0.085;
+      mesh.add(face);
+    }),
+  );
+  const space = box(1.75, 0.15, 0.29, -0.1, -0.115, 2.36, keyMat, 0.035);
+  keys.push(space);
+  keyMap.set(' ', space);
+  const enter = box(0.47, 0.16, 0.63, 1.84, -0.05, 1.84, orange, 0.04);
+  keyMap.set('Enter', enter);
+  box(4.1, 0.13, 0.2, 0, -0.64, 0.7, dark, 0.03);
+  for (let i = 0; i < 9; i++) box(0.025, 0.39, 0.8, 2.18, 1.1, -0.6 + i * 0.15, dark, 0.008);
+  // Small invented nameplate; no historic manufacturer logos.
+  const label = document.createElement('canvas');
+  label.width = 512;
+  label.height = 100;
+  const lctx = label.getContext('2d')!;
+  lctx.fillStyle = '#cfc7ae';
+  lctx.fillRect(0, 0, 512, 100);
+  lctx.fillStyle = '#44483c';
+  lctx.font = 'bold 44px monospace';
+  lctx.fillText('bala4256t', 18, 58);
+  lctx.font = '15px monospace';
+  lctx.fillText('PERSONAL WORKSTATION', 270, 55);
+  const labelTexture = new THREE.CanvasTexture(label);
+  labelTexture.colorSpace = THREE.SRGBColorSpace;
+  const labelMat = new THREE.MeshBasicMaterial({ map: labelTexture });
+  materials.push(labelMat);
+  const nameplate = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 0.29), labelMat);
+  nameplate.position.set(0, 0.22, 1.13);
+  body.add(nameplate);
+  const texture = new THREE.CanvasTexture(terminal.canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = THREE.LinearFilter;
+  const screenMat = new THREE.ShaderMaterial({
+    uniforms: {
+      map: { value: texture },
+      time: { value: 0 },
+      motion: { value: reduced.matches ? 0 : 1 },
+      power: { value: reduced.matches ? 1 : 0 },
+    },
+    vertexShader:
+      'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: `uniform sampler2D map; uniform float time; uniform float motion; uniform float power; varying vec2 vUv;
+    void main(){vec2 uv=vUv;vec2 p=uv*2.-1.;float vignette=1.-.22*dot(p,p);float scan=.94+.06*sin(uv.y*900.);float flicker=1.+motion*.006*sin(time*31.);float aperture=smoothstep(0.,.015,power*.55-abs(uv.y-.5));vec3 col=texture2D(map,uv).rgb;vec3 glow=(texture2D(map,uv+vec2(.0015,0.)).rgb+texture2D(map,uv-vec2(.0015,0.)).rgb)*.07;gl_FragColor=vec4((col+glow)*scan*vignette*flicker*power*aperture,1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    }`,
+  });
+  materials.push(screenMat);
+  const screenGeometry = new THREE.PlaneGeometry(3.02, 2.03, 24, 18);
+  const positions = screenGeometry.attributes.position;
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i) / 1.51,
+      y = positions.getY(i) / 1.015;
+    positions.setZ(i, 0.075 * (1 - x * x - y * y));
+  }
+  screenGeometry.computeVertexNormals();
+  const screen = new THREE.Mesh(screenGeometry, screenMat);
+  screen.position.set(0, 1.8, 1.49);
+  body.add(screen);
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(200, 200),
+    new THREE.ShadowMaterial({ opacity: 0.13 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.73;
+  ground.receiveShadow = true;
+  scene.add(ground);
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+  let px = 0,
+    py = 0;
+  const onPointer = (e: PointerEvent) => {
+    const rect = renderer.domElement.getBoundingClientRect();
+    mouse.set(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      (-(e.clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    px = mouse.x;
+    py = mouse.y;
+  };
+  const onClick = () => {
+    raycaster.setFromCamera(mouse, camera);
+    if (raycaster.intersectObject(screen).length) terminal.focus(true);
+  };
+  renderer.domElement.addEventListener('pointermove', onPointer);
+  renderer.domElement.addEventListener('click', onClick);
+  const held = new Map<THREE.Mesh, { until: number; y: number }>();
+  terminal.onKey = (key) => {
+    const k = keyMap.get(key.toLowerCase()) || keyMap.get(key);
+    if (k) {
+      const prev = held.get(k);
+      held.set(k, { until: performance.now() + 110, y: prev?.y ?? k.position.y });
+      k.position.y = (prev?.y ?? k.position.y) - 0.07;
+    }
+  };
+  let needsRender = true;
+  const onMotionPreference = () => {
+    needsRender = true;
+  };
+  reduced.addEventListener('change', onMotionPreference);
+  const resize = () => {
+    const w = host.clientWidth,
+      h = host.clientHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    needsRender = true;
+  };
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  resize();
+  let frame = 0,
+    lastRevision = -1,
+    stopped = false;
+  let start: number | null = null;
+  let previousTime = performance.now();
+  let scrollBlend = 0;
+  let previousProgress = -1;
+  let shadowPose = 0;
+  let visible = true;
+  let renderedOnce = false;
+  let lastRender = 0;
+  const visibilityObserver = new IntersectionObserver((entries) => {
+    visible = entries[0]?.isIntersecting ?? true;
+    needsRender = true;
+  });
+  visibilityObserver.observe(host);
+  const hero = host.closest<HTMLElement>('.hero')!;
+  const heroCopy = hero.querySelector<HTMLElement>('.hero-copy')!;
+  const scrollCue = hero.querySelector<HTMLElement>('.scene-scroll-cue')!;
+  const caption = hero.querySelector<HTMLElement>('.machine-caption')!;
+  function animate(now: number) {
+    if (stopped) return;
+    frame = requestAnimationFrame(animate);
+    if (document.hidden || !visible) {
+      previousTime = now;
+      return;
+    }
+    if (renderedOnce && document.body.classList.contains('boot-active')) return;
+    if (now - lastRender < 1000 / 30) return;
+    if (reduced.matches && !needsRender && lastRevision === terminal.revision && held.size === 0)
+      return;
+    lastRender = now;
+    if (document.body.classList.contains('boot-active')) start = null;
+    else if (start === null) start = now;
+    const t = reduced.matches ? 1 : start === null ? 0 : Math.min(1, (now - start) / 1200);
+    const ease = t * t * (3 - 2 * t);
+    const dt = Math.min(50, now - previousTime);
+    previousTime = now;
+    const immersive = !reduced.matches && !matchMedia('(max-width: 760px)').matches;
+    const scrollTarget = immersive
+      ? Math.min(
+          1,
+          Math.max(
+            0,
+            -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - innerHeight),
+          ),
+        )
+      : 1;
+    scrollBlend = immersive
+      ? scrollBlend + (scrollTarget - scrollBlend) * (1 - Math.exp(-dt / 85))
+      : 1;
+    const pullback = THREE.MathUtils.smoothstep(scrollBlend, 0, 0.78);
+    const reveal = THREE.MathUtils.smoothstep(scrollBlend, 0.68, 0.96);
+    if (Math.abs(scrollBlend - previousProgress) > 0.0005) {
+      hero.style.setProperty('--scene-reveal', String(reveal));
+      hero.style.setProperty('--scene-copy-y', `${(1 - reveal) * 35}px`);
+      hero.style.setProperty(
+        '--scene-cue-opacity',
+        String(1 - THREE.MathUtils.smoothstep(scrollBlend, 0.02, 0.18)),
+      );
+      heroCopy.classList.toggle('is-readable', reveal > 0.02 || !immersive);
+      heroCopy.inert = immersive && reveal < 0.5;
+      caption.inert = immersive && reveal < 0.5;
+      scrollCue.inert = scrollBlend > 0.18;
+      previousProgress = scrollBlend;
+    }
+    body.rotation.y = -pullback * 0.17;
+    body.rotation.z = -pullback * 0.018;
+    body.position.y = 0;
+    if (Math.abs(scrollBlend - shadowPose) > 0.05) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowPose = scrollBlend;
+    }
+    // Begin square to the glass, then dolly out and arc around the entire machine.
+    const closeDistance = Math.max(
+      3.65,
+      3.02 / (2 * Math.tan(THREE.MathUtils.degToRad(18)) * camera.aspect * 0.82),
+    );
+    camera.position.set(
+      pullback * 4.4 + (reduced.matches ? 0 : px * 0.075 * pullback),
+      1.8 + pullback * 1.6 + (reduced.matches ? 0 : py * 0.045 * pullback),
+      1.49 + closeDistance + pullback * (10.9 - 1.49 - closeDistance) + (1 - ease) * 0.24,
+    );
+    if (!immersive) camera.position.set(4.4, 3.4, 11.8);
+    target.set(immersive ? -reveal * 1.65 : 0, 1.8 - pullback * 0.9, 1.49 - pullback * 1.24);
+    camera.lookAt(target);
+    screenMat.uniforms.time.value = now / 1000;
+    screenMat.uniforms.motion.value = reduced.matches ? 0 : 1;
+    screenMat.uniforms.power.value = reduced.matches
+      ? 1
+      : Math.min(1, Math.max(0, (t - 0.12) / 0.38));
+    if (lastRevision !== terminal.revision) {
+      texture.needsUpdate = true;
+      lastRevision = terminal.revision;
+    }
+    held.forEach((s, k) => {
+      if (now >= s.until) {
+        k.position.y = s.y;
+        held.delete(k);
+      }
+    });
+    renderer.render(scene, camera);
+    renderedOnce = true;
+    needsRender = false;
+  }
+  frame = requestAnimationFrame(animate);
+  return () => {
+    stopped = true;
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    visibilityObserver.disconnect();
+    reduced.removeEventListener('change', onMotionPreference);
+    hero.style.removeProperty('--scene-reveal');
+    hero.style.removeProperty('--scene-copy-y');
+    hero.style.removeProperty('--scene-cue-opacity');
+    heroCopy.inert = false;
+    scrollCue.inert = false;
+    caption.inert = false;
+    heroCopy.classList.remove('is-readable');
+    terminal.onKey = undefined;
+    renderer.domElement.removeEventListener('pointermove', onPointer);
+    renderer.domElement.removeEventListener('click', onClick);
+    scene.traverse((o) => {
+      if (o instanceof THREE.Mesh) o.geometry.dispose();
+    });
+    const textures = new Set<THREE.Texture>([texture, labelTexture]);
+    for (const m of materials) {
+      if ('map' in m && m.map instanceof THREE.Texture) textures.add(m.map);
+      m.dispose();
+    }
+    textures.forEach((t) => t.dispose());
+    (ground.material as THREE.Material).dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    renderer.domElement.remove();
+  };
+}

@@ -1,0 +1,13 @@
+{
+  "websiteProjectIds": [
+    "tvk",
+    "goa",
+    "skeduler",
+    "algoflow",
+    "hostel-mess-attendance",
+    "sympo",
+    "springfest"
+  ],
+  "countBasis": "The owner selected the seven named websites in the content clarification. Excludes games, portfolios, templates and duplicate folders.",
+  "hideQualifications": ["HSC"]
+}
