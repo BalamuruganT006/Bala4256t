@@ -2,7 +2,11 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { Terminal } from './terminal';
 
-export function createScene(host: HTMLElement, terminal: Terminal): () => void {
+export function createScene(
+  host: HTMLElement,
+  terminal: Terminal,
+  onProgress: (value: number, label: string) => void = () => {},
+): { ready: Promise<void>; dispose: () => void } {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 760px)');
   const renderer = new THREE.WebGLRenderer({
@@ -24,7 +28,7 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
   const target = new THREE.Vector3(0, 0.8, 0.25);
   camera.position.set(6, 4.1, 11);
-  scene.add(new THREE.HemisphereLight(0xfff9e9, 0x65765d, 3));
+  scene.add(new THREE.HemisphereLight(0xffead1, 0x25232c, 3));
   const light = new THREE.DirectionalLight(0xfff1d6, 5);
   light.position.set(-4, 8, 6);
   light.castShadow = true;
@@ -34,17 +38,17 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   light.shadow.camera.top = 6;
   light.shadow.camera.bottom = -6;
   scene.add(light);
-  const rim = new THREE.DirectionalLight(0xe6f7ec, 2);
+  const rim = new THREE.DirectionalLight(0x4691cc, 2);
   rim.position.set(5, 3, -3);
   scene.add(rim);
   const body = new THREE.Group();
   body.rotation.y = -0.13;
   scene.add(body);
-  const cream = new THREE.MeshStandardMaterial({ color: 0xcfc7ae, roughness: 0.72 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x3a4036, roughness: 0.8 });
-  const keyMat = new THREE.MeshStandardMaterial({ color: 0x817f6b, roughness: 0.7 });
-  const orange = new THREE.MeshStandardMaterial({ color: 0xb65b36, roughness: 0.65 });
-  const materials: THREE.Material[] = [cream, dark, keyMat, orange];
+  const housing = new THREE.MeshStandardMaterial({ color: 0xf0ebdf, roughness: 0.72 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x363641, roughness: 0.8 });
+  const keyMat = new THREE.MeshStandardMaterial({ color: 0x363641, roughness: 0.7 });
+  const orange = new THREE.MeshStandardMaterial({ color: 0xf66c2d, roughness: 0.65 });
+  const materials: THREE.Material[] = [housing, dark, keyMat, orange];
   function box(
     w: number,
     h: number,
@@ -52,7 +56,7 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
     x: number,
     y: number,
     z: number,
-    mat: THREE.Material = cream,
+    mat: THREE.Material = housing,
     r = 0.08,
   ) {
     const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat);
@@ -63,11 +67,11 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
     return mesh;
   }
   // Original cabinet silhouette, bevelled surfaces and a separate sloping keyboard deck.
-  box(4.35, 3.35, 2.35, 0, 1.55, -0.1, cream, 0.18);
+  box(4.35, 3.35, 2.35, 0, 1.55, -0.1, housing, 0.18);
   box(3.86, 2.83, 0.18, 0, 1.72, 1.12, dark, 0.16);
-  box(3.52, 2.48, 0.14, 0, 1.77, 1.23, cream, 0.14);
+  box(3.52, 2.48, 0.14, 0, 1.77, 1.23, housing, 0.14);
   box(3.24, 2.22, 0.13, 0, 1.8, 1.32, dark, 0.12);
-  box(4.55, 0.4, 3.8, 0, -0.38, 0.7, cream, 0.12);
+  box(4.55, 0.4, 3.8, 0, -0.38, 0.7, housing, 0.12);
   const deck = box(4.22, 0.14, 1.78, 0, -0.12, 1.53, dark, 0.08);
   deck.rotation.x = 0.12;
   const keys: THREE.Mesh[] = [];
@@ -92,7 +96,7 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
       label.width = 64;
       label.height = 64;
       const ctx = label.getContext('2d')!;
-      ctx.fillStyle = '#e5e0cb';
+      ctx.fillStyle = '#f0ebdf';
       ctx.font = '28px monospace';
       ctx.textAlign = 'center';
       ctx.fillText(char.toUpperCase(), 32, 39);
@@ -117,9 +121,9 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   label.width = 512;
   label.height = 100;
   const lctx = label.getContext('2d')!;
-  lctx.fillStyle = '#cfc7ae';
+  lctx.fillStyle = '#363641';
   lctx.fillRect(0, 0, 512, 100);
-  lctx.fillStyle = '#44483c';
+  lctx.fillStyle = '#e7e419';
   lctx.font = 'bold 44px monospace';
   lctx.fillText('bala4256t', 18, 58);
   lctx.font = '15px monospace';
@@ -224,6 +228,13 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   let shadowPose = 0;
   let visible = true;
   let renderedOnce = false;
+  let shadersReady = false;
+  let resolveReady!: () => void;
+  let rejectReady!: (error: unknown) => void;
+  const ready = new Promise<void>((resolve, reject) => {
+    resolveReady = resolve;
+    rejectReady = reject;
+  });
   let lastRender = 0;
   const visibilityObserver = new IntersectionObserver((entries) => {
     visible = entries[0]?.isIntersecting ?? true;
@@ -238,7 +249,10 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
   function animate(now: number) {
     if (stopped) return;
     frame = requestAnimationFrame(animate);
-    if (document.hidden || !visible) {
+    if (!shadersReady) return;
+    // Deep links may put the stage offscreen; still render its first frame so
+    // readiness cannot deadlock while the loader covers the document.
+    if ((document.hidden || !visible) && renderedOnce) {
       previousTime = now;
       return;
     }
@@ -249,7 +263,7 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
     lastRender = now;
     if (document.body.classList.contains('boot-active')) start = null;
     else if (start === null) start = now;
-    const t = reduced.matches ? 1 : start === null ? 0 : Math.min(1, (now - start) / 1200);
+    const t = reduced.matches ? 1 : start === null ? 0 : Math.min(1, (now - start) / 2600);
     const ease = t * t * (3 - 2 * t);
     const dt = Math.min(50, now - previousTime);
     previousTime = now;
@@ -302,12 +316,26 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
       1.8 + pullback * 1.6 + (reduced.matches ? 0 : py * 0.045 * pullback),
       1.49 + closeDistance + pullback * (wideDistance - 1.49 - closeDistance) + (1 - ease) * 0.24,
     );
-    if (!immersive) camera.position.set(4.4, 3.4, Math.max(11.8, wideDistance));
     target.set(
       immersive && !compact.matches ? -reveal * 1.65 : 0,
       1.8 - pullback * 0.9,
       1.49 - pullback * 1.24,
     );
+    // Restore the startup orbit/dolly, then hand the camera to scroll position.
+    // Scrolling can interrupt the intro immediately without fighting the camera.
+    const intro = reduced.matches || scrollTarget > 0.01 ? 1 : ease;
+    camera.position.set(
+      THREE.MathUtils.lerp(-6.2, camera.position.x, intro),
+      THREE.MathUtils.lerp(5.2, camera.position.y, intro),
+      THREE.MathUtils.lerp(
+        compact.matches ? Math.max(14.4, wideDistance * 1.2) : 14.4,
+        camera.position.z,
+        intro,
+      ),
+    );
+    target.y = THREE.MathUtils.lerp(0.8, target.y, intro);
+    target.z = THREE.MathUtils.lerp(0.25, target.z, intro);
+    if (!immersive) camera.position.set(4.4, 3.4, Math.max(11.8, wideDistance));
     camera.lookAt(target);
     screenMat.uniforms.time.value = now / 1000;
     screenMat.uniforms.motion.value = reduced.matches ? 0 : 1;
@@ -324,13 +352,40 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
         held.delete(k);
       }
     });
-    renderer.render(scene, camera);
+    try {
+      renderer.render(scene, camera);
+    } catch (error) {
+      host.dataset.renderState = 'failed';
+      stopped = true;
+      cancelAnimationFrame(frame);
+      rejectReady(error);
+      return;
+    }
+    if (!renderedOnce) {
+      host.dataset.renderState = 'ready';
+      onProgress(96, 'First 3D frame rendered');
+      resolveReady();
+    }
     renderedOnce = true;
     needsRender = false;
   }
+  host.dataset.renderState = 'compiling';
+  onProgress(82, 'Compiling workstation shaders');
+  void renderer
+    .compileAsync(scene, camera)
+    .then(() => {
+      if (stopped) return;
+      shadersReady = true;
+      onProgress(90, 'Uploading the CRT texture and rendering');
+    })
+    .catch((error: unknown) => {
+      host.dataset.renderState = 'failed';
+      rejectReady(error);
+    });
   frame = requestAnimationFrame(animate);
-  return () => {
+  const dispose = () => {
     stopped = true;
+    resolveReady();
     cancelAnimationFrame(frame);
     observer.disconnect();
     visibilityObserver.disconnect();
@@ -358,5 +413,7 @@ export function createScene(host: HTMLElement, terminal: Terminal): () => void {
     renderer.dispose();
     renderer.forceContextLoss();
     renderer.domElement.remove();
+    delete host.dataset.renderState;
   };
+  return { ready, dispose };
 }

@@ -1,0 +1,502 @@
+/* Naruto-inspired orange, shinobi charcoal, and warm scroll paper. */
+:root {
+  /* https://www.schemecolor.com/naruto-uzumaki-naruto.php */
+  --naruto-charcoal: #363641;
+  --naruto-orange: #f66c2d;
+  --naruto-yellow: #e7e419;
+  --naruto-paper: #f0ebdf;
+  --naruto-blue: #4691cc;
+  --naruto-deep-blue: #082c8c;
+  color: #363641;
+  background: #f0ebdf;
+  --paper: #f0ebdf;
+  --ink: #363641;
+  --muted: #706355;
+  --line: #c9c6c1;
+  --rust: #082c8c;
+  --phosphor: #e7e419;
+  --chakra: #f66c2d;
+  --night: #363641;
+}
+body {
+  background-image: repeating-linear-gradient(0deg, #36364104 0 1px, transparent 1px 5px);
+}
+::selection {
+  background: #e7e419;
+  color: #363641;
+}
+.site-header {
+  background: var(--night);
+  color: #f0ebdf;
+  border-color: #f66c2d40;
+}
+.wordmark-dot,
+nav a:hover,
+nav [aria-current='location'] {
+  color: var(--chakra);
+}
+.wordmark-label small,
+nav span {
+  color: #d7d6dc;
+}
+.hero {
+  background: var(--night);
+  color: #f0ebdf;
+}
+.hero-stage {
+  background: radial-gradient(ellipse at 72% 40%, #f66c2d12, transparent 64%), var(--night);
+}
+.hero-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/images/shinobi-seal.svg') no-repeat 96% 8% / clamp(160px, 27vw, 390px);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: -1;
+}
+.scene-ready:not(.normal-mode) .site-header {
+  background: linear-gradient(#363641f5, #36364100);
+}
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.065em;
+}
+.hero h1 span {
+  font-family: Impact, 'Arial Black', sans-serif;
+  color: var(--naruto-orange);
+  font-style: italic;
+  text-shadow: 3px 3px 0 #0005;
+}
+.hero .intro {
+  color: #d7d6dc;
+}
+.hero .eyebrow {
+  color: #e7e419;
+}
+.hero .hero-note,
+.machine-topline {
+  color: #d7d6dc;
+}
+.hero-note span {
+  color: var(--chakra);
+}
+.hero .text-link {
+  color: #f0ebdf;
+  border-color: #4691cc;
+}
+.primary {
+  background: #f66c2d;
+  color: #251a12;
+  border-radius: 2px;
+  font-weight: 700;
+  border: 1px solid #ff9a6c;
+  box-shadow: 4px 4px 0 #082c8c;
+}
+.primary:hover {
+  background: #ff9a6c;
+}
+.status-dot {
+  background: #f66c2d;
+  box-shadow: 0 0 0 3px #f66c2d18;
+}
+.hero .status-dot {
+  background: #e7e419;
+  box-shadow: 0 0 0 3px #e7e41918;
+}
+#scene {
+  background: radial-gradient(ellipse at 50% 63%, #f66c2d14, transparent 67%);
+}
+.machine-caption button {
+  color: #d7d6dc;
+}
+.caption-stamp {
+  color: #f66c2d;
+  border-color: #4691cc;
+}
+.scene-ready:not(.normal-mode) .scene-scroll-cue {
+  background: #363641;
+  color: #f0ebdf;
+  border-color: #4691cc;
+}
+.system-strip {
+  color: #706355;
+  border-color: #c9c6c1;
+}
+.system-strip a {
+  color: #082c8c;
+}
+h2 {
+  font-weight: 600;
+}
+h2 span {
+  color: #082c8c;
+}
+.section-top .eyebrow {
+  color: #082c8c;
+}
+.section-top .eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 17px;
+  height: 4px;
+  background: #f66c2d;
+  margin-right: 10px;
+  transform: skewX(-30deg);
+  vertical-align: middle;
+}
+.section-side,
+.small-label,
+.archive-note {
+  color: #706355;
+}
+.console-intro h2 {
+  color: #363641;
+}
+.quick-commands button {
+  border-color: #c9c6c1;
+  background: #f0ebdf;
+}
+.quick-commands button:hover {
+  background: #ff9a6c;
+}
+.theme-label select {
+  border-color: #c9c6c1;
+}
+.terminal {
+  background: #23232b;
+  border-color: #363641;
+  border-top-color: #f66c2d;
+  box-shadow:
+    0 6px 0 #082c8c,
+    0 12px 24px #3636411c;
+  border-radius: 7px;
+}
+.terminal-heading,
+.command-form {
+  border-color: #4691cc66;
+}
+.terminal-output {
+  scrollbar-color: #4691cc #23232b;
+}
+.computer-focus .command-form {
+  background: #23232b;
+  border-color: #4691cc;
+}
+.filters button[aria-pressed='true'] {
+  background: #363641;
+  color: #e7e419;
+}
+.filters button:not([aria-pressed='true']):hover {
+  border-color: #4691cc;
+}
+.project-card {
+  background: #f0ebdf;
+  border-color: #c9c6c1;
+  border-radius: 3px;
+}
+.project-card:hover {
+  box-shadow: 5px 7px 0 #082c8c22;
+}
+.project-card.selected {
+  outline-color: #f66c2d;
+}
+.project-card:first-child {
+  border-top: 3px solid #f66c2d;
+}
+.card-body > p:not(.small-label) {
+  color: #706355;
+}
+.tags li {
+  border-color: #c9c6c1;
+  background: #e5e8ed;
+  color: #706355;
+}
+.project-preview-badge {
+  background: #363641;
+  color: #e7e419;
+  border-color: #4691cc;
+}
+.project-detail {
+  background: #f0ebdf;
+  border-color: #c9c6c1;
+}
+.empty-filter {
+  background: #e5e8ed;
+}
+.about-body,
+.experience-row p,
+.education-card p,
+.certifications p,
+.skill-group li {
+  color: #706355;
+}
+.achievement {
+  border-color: #f66c2d;
+  background: #e5e8ed;
+}
+.row-number,
+.experience-row .date {
+  color: #082c8c;
+}
+.education-card,
+.experience-row,
+.skill-group,
+.skill-group li {
+  border-color: #c9c6c1;
+}
+.about-avatar {
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  margin: 0 0 22px;
+  background: radial-gradient(ellipse, #4691cc, #4691cc);
+  border: 1px solid #4691cc;
+  border-radius: 50%;
+}
+.contact-section {
+  background: #363641 url('/images/shinobi-seal.svg') no-repeat 96% 50% / 230px;
+  color: #f0ebdf;
+  border-top: 5px solid #f66c2d;
+}
+.contact-section h2 span {
+  color: #f66c2d;
+}
+.contact-section .eyebrow,
+.contact-grid > div > p {
+  color: #d7d6dc;
+}
+.contact-star {
+  color: #f66c2d !important;
+}
+.email-link {
+  border-color: #4691cc;
+}
+footer {
+  background: #23232b;
+  color: #d7d6dc;
+  border-top: 1px solid #4691cc;
+}
+.footer-mark {
+  color: #f66c2d;
+}
+.skip-link {
+  background: #363641;
+  color: #e7e419;
+}
+.startup-overlay {
+  background: #363641;
+  color: #f0ebdf;
+}
+.startup-system {
+  padding-left: 36px;
+  background: url('/images/shinobi-seal.svg') no-repeat left center / 24px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  opacity: 1;
+  color: #d7d6dc;
+}
+.startup-progress {
+  margin-top: 0;
+  border-color: #f0ebdf;
+  box-shadow: 6px 6px 0 -2px #a5a3a3;
+}
+.startup-progress > div {
+  background: #f66c2d;
+  transition: width 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.startup-readout,
+.startup-actions .text-link {
+  color: #f0ebdf;
+}
+.startup-actions .text-link {
+  border-color: #4691cc;
+}
+@media (max-width: 760px) {
+  .hero-stage::before {
+    background-position: 100% 10%;
+    background-size: 180px;
+  }
+  .about-avatar {
+    width: 120px;
+    height: 120px;
+  }
+  .contact-section {
+    background-size: 150px;
+    background-position: 95% 13%;
+  }
+}
+
+/* Small labels use the high-contrast blue/yellow pair. */
+nav a:hover,
+nav [aria-current='location'] {
+  color: var(--naruto-yellow);
+}
+.system-strip a,
+.section-side,
+.small-label {
+  color: var(--naruto-deep-blue);
+}
+.primary {
+  color: #17171d;
+}
+.hero .eyebrow,
+.caption-stamp {
+  color: var(--naruto-yellow);
+}
+.project-preview-badge {
+  background: var(--naruto-orange);
+  color: #17171d;
+}
+.tags li {
+  background: #4691cc14;
+  color: var(--naruto-deep-blue);
+  border-color: #4691cc50;
+}
+.filters button[aria-pressed='true'] {
+  background: var(--naruto-deep-blue);
+  color: var(--naruto-paper);
+}
+.project-card:first-child .small-label {
+  color: var(--naruto-deep-blue);
+}
+.startup-readout {
+  color: var(--naruto-yellow);
+}
+.startup-motivation {
+  position: absolute;
+  top: 0;
+  left: var(--speech-left);
+  width: var(--speech-width);
+  height: 140px;
+  display: grid;
+  place-items: center;
+  padding: 22px 28px;
+  border: 2px solid #17171d;
+  border-radius: 48% 52% 49% 51% / 51% 48% 52% 49%;
+  background: #fff;
+  box-shadow: 3px 4px 0 #17171d;
+  transform: rotate(-2deg);
+  transition: left 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --tail-left: clamp(
+    24px,
+    calc(var(--load-progress, 0) * 1cqw - var(--speech-left)),
+    calc(100% - 32px)
+  );
+}
+.startup-motivation::before,
+.startup-motivation::after {
+  content: '';
+  position: absolute;
+  left: var(--tail-left);
+  clip-path: polygon(0 0, 100% 0, 80% 100%);
+  transform: rotate(-12deg);
+}
+.startup-motivation::before {
+  bottom: -24px;
+  width: 27px;
+  height: 27px;
+  background: #17171d;
+}
+.startup-motivation::after {
+  bottom: -19px;
+  margin-left: 3px;
+  width: 20px;
+  height: 24px;
+  background: #fff;
+}
+.startup-quote {
+  margin: 0;
+  min-height: 0;
+  color: #17171d;
+  font:
+    italic 800 15px/1.35 'Arial Black',
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: -0.2px;
+}
+.startup-overlay {
+  padding-block: clamp(20px, 5svh, 50px);
+  overflow-y: auto;
+  align-items: safe center;
+}
+
+/* The original boot bar, with a four-frame Naruto run cycle above it. */
+.startup-run-track {
+  position: relative;
+  height: 276px;
+  margin: 8px 0 2px;
+  container-type: inline-size;
+  --runner-size: 108px;
+  --speech-width: min(252px, 100cqw);
+  --speech-left: clamp(
+    0px,
+    calc(var(--load-progress, 0) * 1cqw - var(--speech-width) / 2),
+    calc(100cqw - var(--speech-width))
+  );
+}
+.startup-runner {
+  position: absolute;
+  bottom: 0;
+  width: var(--runner-size);
+  height: var(--runner-size);
+  left: clamp(
+    0px,
+    calc(var(--load-progress, 0) * 1% - var(--runner-size) / 2),
+    calc(100% - var(--runner-size))
+  );
+  transition: left 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.naruto-run-sprite {
+  width: 100%;
+  height: 100%;
+  background-image: url('/images/loader/naruto-run-sheet.png');
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  animation: naruto-run-cycle 0.48s steps(1, end) infinite;
+}
+@keyframes naruto-run-cycle {
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+  25% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0 100%;
+  }
+  75% {
+    background-position: 100% 100%;
+  }
+}
+@media (max-width: 760px) {
+  .startup-motivation {
+    height: 122px;
+    padding: 20px 25px;
+  }
+  .startup-quote {
+    font-size: 12px;
+  }
+  .startup-run-track {
+    height: 230px;
+    --runner-size: 80px;
+    --speech-width: min(220px, 100cqw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .naruto-run-sprite {
+    animation: none;
+  }
+  .startup-runner,
+  .startup-motivation {
+    transition: none;
+  }
+}

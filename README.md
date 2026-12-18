@@ -2,6 +2,8 @@
 
 An original developer portfolio with an interactive, procedurally modelled retro workstation and a conventional accessible page. Built with strict TypeScript, Vite and plain Three.js. Both interfaces share local JSON content and project/section selection.
 
+The owner-approved Naruto-inspired anime avatar appears on the CRT and in About. `src/theme.css` applies the [Naruto Uzumaki palette](https://www.schemecolor.com/naruto-uzumaki-naruto.php): charcoal `#363641`, orange `#F66C2D`, yellow `#E7E419`, off-white `#F0EBDF`, blue `#4691CC`, and deep blue `#082C8C`. The selected arrangement uses a charcoal hero and loader, an off-white workstation and content sections, orange buttons, and yellow highlights. The 3D model, terminal and social preview use the same palette.
+
 ## Run
 
 Requires Node.js 22 and npm. Vercel uses the Node.js version declared in `package.json`.
@@ -73,10 +75,12 @@ The PDF parser extracts contact hyperlinks, skills, experience and education int
 - Up/down recalls command history. Tab completes commands, paths, project IDs and themes. If there is no completion, Tab retains normal focus navigation. Escape releases the input; PageUp/PageDown or the page buttons navigate output.
 - `open space-shooter` shows the same details as the first project card. Commands select the matching conventional section; page navigation and project cards update the terminal. The `gui` command switches modes and takes you to the selected section.
 - Boot text types when the workstation starts. Reduced motion skips it, camera animation, parallax and flicker.
-- A charcoal retro **Booting…** screen tracks content, interface and scene readiness, then enters automatically. Enter and skip controls remain available. The CRT powers on in close-up. Deep links and reduced-motion visitors bypass the intro.
+- A charcoal retro **Booting…** screen tracks actual startup milestones: engine download, portrait loading, model construction, asynchronous shader compilation, CRT texture upload and the first rendered 3D frame. It finishes the progress-bar transition after rendering is ready, rather than exiting after a fixed timer. Naruto runs above the original dashed bar throughout loading; Enter and skip controls remain available. The restored 2.6-second startup orbit/dolly settles on the CRT before handing control to scrolling. Section URL refreshes also show the loader; reduced motion uses a static version. Artwork decoding has bounded timeouts, and WebGL failures switch to the 2D interface.
+- The large welcome portrait returns when scrolling back to the hero. During commands and section output, a smaller portrait remains in the CRT header without covering the text.
+- The loader has an owner-requested minimum display time of five seconds. It stays longer if 3D rendering is still preparing; the explicit Skip intro action remains available. Naruto-inspired motivational lines rotate while it is visible.
 - The workstation stays pinned while scrolling on desktop and mobile. Scrolling pulls the camera back from the glass, arcs around the complete machine and reveals the introduction. Scrolling upward reverses the sequence. The scroll cue also advances to the full workstation view.
 - Desktop wheel scrolling uses a small, refresh-rate-independent easing loop; keyboard, touch, zoom gestures and scrolling inside the terminal retain native handling. Reduced motion uses a static workstation beside the introduction without the pinned sequence.
-- Narrow screens use a centered camera, a stacked introduction, a pixel ratio capped at 1.5 and smaller shadow maps. Native touch scrolling drives the 3D sequence. Reduced motion shows a static workstation; WebGL failure retains the 2D interface. The header control switches to normal browsing.
+- Narrow screens use a centered camera, a stacked introduction, a pixel ratio capped at 1.5 and smaller shadow maps. Native touch scrolling drives the 3D sequence. Reduced motion shows a static workstation; WebGL failure retains the 2D interface. The intro skip action and the terminal gui command offer normal browsing.
 
 ## Implementation
 

@@ -1,4 +1,5 @@
 import './style.css';
+import './theme.css';
 import { featured, projects, projectMarkdown, resume, sectionMarkdown } from './content';
 import { renderMarkdown } from './core/markdown';
 import { Terminal } from './terminal';
@@ -8,15 +9,15 @@ import type { Effect } from './core/shell';
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
 <a class="skip-link" href="#content">Skip to content</a>
-<header class="site-header"><a href="#" class="wordmark" aria-label="Balamurugan T. home">bt<span class="wordmark-dot">.</span><span class="wordmark-label">BALAMURUGAN T.<small>PERSONAL WORKSTATION</small></span></a><nav aria-label="Main navigation"><a href="#projects" data-section="projects">Work <span>01</span></a><a href="#about" data-section="about">About <span>02</span></a><a href="#contact" data-section="contact">Contact <span>03</span></a></nav></header>
+<header class="site-header"><a href="#" class="wordmark" aria-label="Balamurugan T. home">bt<span class="wordmark-dot">.</span><span class="wordmark-label">BALAMURUGAN T.<small>SHINOBI WORKSTATION</small></span></a><nav aria-label="Main navigation"><a href="#projects" data-section="projects">Work <span>01</span></a><a href="#about" data-section="about">About <span>02</span></a><a href="#contact" data-section="contact">Contact <span>03</span></a></nav></header>
 <main>
-<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> A DEVELOPER'S WORK IN PROGRESS</p><h1 id="hero-title">Curiosity, <br>meet <span>code.</span></h1><p class="intro">I'm Balamurugan T. <br>A computer science undergraduate <br>building for the web and beyond.</p><div class="hero-actions"><a class="button primary" href="#projects" data-section="projects">Explore my work <span aria-hidden="true">↘</span></a><a class="text-link" href="${resume.downloadUrl}" download>Resume <span aria-hidden="true">↓</span></a></div><p class="hero-note"><span aria-hidden="true">↳</span> A little nostalgia. A lot to explore.</p></div>
-<div class="workstation"><div class="machine-topline"><span>EXHIBIT 001 / bala4256t</span><span>INTERACTIVE · 3D</span></div><div id="scene" role="img" aria-label="Original cream bala4256t retro computer displaying the interactive terminal"><div class="scene-loading">INITIALIZING WORKSTATION<span>Local content. No floppy required.</span></div></div><div class="machine-caption"><button id="focus-terminal"><span class="status-dot"></span> Click the screen or press here to type</button><span class="caption-stamp">64K<br>OF CURIOSITY</span></div></div></section>
+<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> TRAIN. BUILD. KEEP GOING.</p><h1 id="hero-title">Curiosity, <br>meet <span>code.</span></h1><p class="intro">I'm Balamurugan T. <br>A computer science undergraduate <br>building for the web and beyond.</p><div class="hero-actions"><a class="button primary" href="#projects" data-section="projects">Explore my work <span aria-hidden="true">↘</span></a><a class="text-link" href="${resume.downloadUrl}" download>Resume <span aria-hidden="true">↓</span></a></div><p class="hero-note"><span aria-hidden="true">↳</span> A little ninja spirit. A lot to build.</p></div>
+<div class="workstation"><div class="machine-topline"><span>EXHIBIT 001 / bala4256t</span><span>INTERACTIVE · 3D</span></div><div id="scene" role="img" aria-label="Off-white and charcoal bala4256t workstation displaying an anime portrait and interactive terminal"><div class="scene-loading">INITIALIZING WORKSTATION<span>Local content. No floppy required.</span></div></div><div class="machine-caption"><button id="focus-terminal"><span class="status-dot"></span> Click the screen or press here to type</button><span class="caption-stamp">64K<br>OF CURIOSITY</span></div></div></section>
 <div class="system-strip"><span><span class="status-dot"></span> SYSTEM READY</span><span>WEB APPS / GAMES / EXPERIMENTS</span><a href="#projects" data-section="projects">SCROLL TO EXPLORE ↓</a></div>
 <section class="console-section" aria-labelledby="console-title"><div class="console-intro"><p class="eyebrow">TAKE THE SCENIC ROUTE</p><h2 id="console-title">Make yourself <br>at <span>~ /</span></h2><p>A tiny terminal for a personal corner of the internet. Type a command. Follow your curiosity.</p><div class="quick-commands"><button data-run="about">about ↵</button><button data-run="projects">projects ↵</button><button data-run="skills">skills ↵</button><button data-run="contact">contact ↵</button></div><label class="theme-label">PHOSPHOR <select id="theme-select" aria-label="Terminal phosphor theme"><option value="green">Green</option><option value="amber" selected>Amber</option><option value="white">White</option></select></label></div><div id="terminal" class="terminal"></div></section>
 <div id="content" tabindex="-1">
-<section id="projects" class="section projects-section" aria-labelledby="projects-title"><div class="section-top"><p class="eyebrow">01 / SELECTED WORK</p><span class="section-side">A FEW THINGS I'VE BEEN BUILDING</span></div><div class="section-title-row"><h2 id="projects-title">From idea<br>to <span>something real.</span></h2><div class="filters" role="group" aria-label="Filter projects"><button data-filter="All" aria-pressed="true">All work <span>${featured.length.toString().padStart(2, '0')}</span></button><button data-filter="Web App" aria-pressed="false">Web apps</button><button data-filter="Game" aria-pressed="false">Games</button><button data-filter="Other" aria-pressed="false">Other</button></div></div><div id="project-grid" class="project-grid"></div><p id="filter-status" class="sr-only" aria-live="polite"></p><div id="project-detail" class="project-detail" hidden tabindex="-1"><button id="close-detail" aria-label="Close project details">Close ×</button><div id="detail-content"></div></div><p class="archive-note">SELECTED FROM LOCAL PROJECT FILES & RESUME <span>Each project has its own story. Open one to explore. ↗</span></p></section>
-<section id="about" class="section about-section" aria-labelledby="about-title"><div class="section-top"><p class="eyebrow">02 / THE PERSON BEHIND THE PROMPT</p><span class="section-side">HELLO, WORLD.</span></div><div class="about-grid"><h2 id="about-title">Still learning.<br>Always <span>building.</span></h2><div class="about-body"><div id="about-copy"></div><div class="achievement"><span class="small-label">A SMALL WIN</span><p>${resume.achievements[0]}</p></div></div></div></section>
+<section id="projects" class="section projects-section" aria-labelledby="projects-title"><div class="section-top"><p class="eyebrow">01 / SELECTED MISSIONS</p><span class="section-side">A FEW THINGS I'VE BEEN BUILDING</span></div><div class="section-title-row"><h2 id="projects-title">From idea<br>to <span>something real.</span></h2><div class="filters" role="group" aria-label="Filter projects"><button data-filter="All" aria-pressed="true">All work <span>${featured.length.toString().padStart(2, '0')}</span></button><button data-filter="Web App" aria-pressed="false">Web apps</button><button data-filter="Game" aria-pressed="false">Games</button><button data-filter="Other" aria-pressed="false">Other</button></div></div><div id="project-grid" class="project-grid"></div><p id="filter-status" class="sr-only" aria-live="polite"></p><div id="project-detail" class="project-detail" hidden tabindex="-1"><button id="close-detail" aria-label="Close project details">Close ×</button><div id="detail-content"></div></div><p class="archive-note">SELECTED FROM LOCAL PROJECT FILES & RESUME <span>Each project has its own story. Open one to explore. ↗</span></p></section>
+<section id="about" class="section about-section" aria-labelledby="about-title"><div class="section-top"><p class="eyebrow">02 / THE PERSON BEHIND THE PROMPT</p><span class="section-side">HELLO, WORLD.</span></div><div class="about-grid"><h2 id="about-title">Still learning.<br>Always <span>building.</span></h2><div class="about-body"><img class="about-avatar" src="/images/profile/bala-shinobi-avatar.png" alt="Balamurugan as a Naruto-inspired anime shinobi, wearing glasses and an orange jacket" width="144" height="144" loading="lazy"><div id="about-copy"></div><div class="achievement"><span class="small-label">A SMALL WIN</span><p>${resume.achievements[0]}</p></div></div></div></section>
 <section id="experience" class="section" aria-labelledby="experience-title"><div class="section-top"><p class="eyebrow">03 / ALONG THE WAY</p></div><h2 id="experience-title">Experience &<br><span>open source.</span></h2><div id="experience-list" class="experience-list"></div></section>
 <section id="skills" class="section skills-section" aria-labelledby="skills-title"><div class="section-top"><p class="eyebrow">04 / THE TOOLBOX</p></div><h2 id="skills-title">Tools for<br><span>the next idea.</span></h2><div id="skills-list" class="skills-grid"></div></section>
 <section id="education" class="section" aria-labelledby="education-title"><div class="section-top"><p class="eyebrow">05 / FOUNDATIONS</p></div><h2 id="education-title">Learning, <span>ongoing.</span></h2><div id="education-list" class="education-grid"></div><div id="certifications" class="certifications"></div></section>
@@ -362,27 +363,44 @@ document.querySelector('#focus-terminal')!.addEventListener('click', () => {
 });
 async function loadScene() {
   if (gui) {
-    startup.ready('Lightweight terminal ready. Your next command awaits.');
+    void startup.ready('Lightweight terminal ready. Your next command awaits.');
     return;
   }
   const token = ++loadToken;
   try {
+    startup.progress(52, 'Loading the 3D engine');
     const { createScene } = await import('./scene');
     if (token !== loadToken || gui) return;
-    startup.progress(76, 'Assembling the bala4256t workstation');
+    startup.progress(60, 'Loading the anime portrait');
+    let portraitTimeout = 0;
+    await Promise.race([
+      terminal.portraitReady,
+      new Promise<void>((resolve) => {
+        portraitTimeout = window.setTimeout(resolve, 3000);
+      }),
+    ]);
+    clearTimeout(portraitTimeout);
+    if (token !== loadToken || gui) return;
+    terminal.powerOn();
+    startup.progress(70, 'Building the bala4256t workstation');
     const host = document.querySelector<HTMLElement>('#scene')!;
     host.querySelector('.scene-loading')?.remove();
-    teardown = createScene(host, terminal);
+    const scene = createScene(host, terminal, (value, label) => {
+      if (token === loadToken) startup.progress(value, label);
+    });
+    teardown = scene.dispose;
     document.body.classList.add('scene-ready');
-    await new Promise<void>((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-    );
-    startup.ready();
+    await scene.ready;
+    if (token !== loadToken || gui) return;
+    void startup.ready();
   } catch {
+    if (token !== loadToken || gui) return;
+    teardown?.();
+    teardown = undefined;
     document.body.classList.remove('scene-ready');
     document.querySelector('#scene')!.innerHTML =
       '<div class="scene-loading">2D TERMINAL READY<span>Use the command line below to explore.</span></div>';
-    startup.ready('2D terminal ready. Your portfolio is ready to explore.');
+    void startup.ready('2D terminal ready. Your portfolio is ready to explore.');
   }
 }
 function setMode(next: boolean) {
@@ -416,6 +434,20 @@ const sectionObserver = new IntersectionObserver(
   { rootMargin: '-15% 0px -55% 0px', threshold: 0 },
 );
 document.querySelectorAll('#content > section').forEach((s) => sectionObserver.observe(s));
+const heroObserver = new IntersectionObserver(
+  ([entry]) => {
+    if (
+      entry?.isIntersecting &&
+      !gui &&
+      !document.body.classList.contains('boot-active') &&
+      document.activeElement !== terminal.input
+    ) {
+      terminal.powerOn();
+    }
+  },
+  { rootMargin: '-15% 0px -55% 0px', threshold: 0 },
+);
+heroObserver.observe(hero);
 if (location.hash && document.getElementById(location.hash.slice(1)))
   navigate(location.hash.slice(1), false);
 window.addEventListener('pagehide', (event) => {
@@ -425,4 +457,5 @@ window.addEventListener('pagehide', (event) => {
   terminal.destroy();
   startup.destroy();
   sectionObserver.disconnect();
+  heroObserver.disconnect();
 });

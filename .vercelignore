@@ -10,7 +10,7 @@ test-results/
 scripts/
 PLAN.md
 src/data/inventory.json
-public/images/profile/README.md
+public/images/**/README.md
 .env*
 *.log
 __pycache__/

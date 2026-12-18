@@ -5,13 +5,14 @@ import { plainMarkdown } from './core/markdown';
 
 export const phosphors: Record<string, string> = {
   green: '#b6ed9a',
-  amber: '#ffcf83',
+  amber: '#e7e419',
   white: '#e7ece8',
 };
 export class Terminal {
   readonly canvas = document.createElement('canvas');
   readonly shell = new Shell(createFileSystem());
   readonly input: HTMLInputElement;
+  readonly portraitReady: Promise<void>;
   private output: HTMLElement;
   private status: HTMLElement;
   private pages: string[][] = [[]];
@@ -37,8 +38,14 @@ export class Terminal {
       '<div class="terminal-heading"><span><i class="status-dot"></i> bala4256t · CONNECTED</span><span>LOCAL SESSION</span></div><div class="terminal-output" role="region" aria-label="Terminal output" aria-live="polite" aria-atomic="true" tabindex="0"></div><div class="terminal-pages"><button type="button" data-page="-1" aria-label="Previous terminal page">← PREV</button><span aria-live="polite"></span><button type="button" data-page="1" aria-label="Next terminal page">NEXT →</button></div><form class="command-form"><label for="command">bala:~ $</label><input id="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" aria-describedby="terminal-hint"><button type="submit" aria-label="Run command">↵</button></form><p id="terminal-hint">Try <button type="button" data-command="help">help</button> · ↑↓ history · Tab complete · Esc release</p>';
     this.input = host.querySelector('input')!;
     host.style.setProperty('--phosphor', this.color);
-    this.portrait.onload = () => this.paint();
-    this.portrait.src = '/images/profile/bala-crt-portrait.png';
+    this.portraitReady = new Promise<void>((resolve) => {
+      this.portrait.onload = () => {
+        this.paint();
+        resolve();
+      };
+      this.portrait.onerror = () => resolve();
+    });
+    this.portrait.src = '/images/profile/bala-shinobi-avatar.png';
     this.output = host.querySelector('.terminal-output')!;
     this.status = host.querySelector('.terminal-pages span')!;
     host.querySelector('form')!.addEventListener('submit', (e) => {
@@ -174,7 +181,7 @@ export class Terminal {
     ctx.font = '22px monospace';
     ctx.textBaseline = 'top';
     ctx.fillText('bala4256t                                      64K / LOCAL', 42, 30);
-    ctx.fillRect(42, 66, 940, 2);
+    ctx.fillRect(42, 66, this.welcome ? 940 : 790, 2);
     if (this.welcome) {
       ctx.font = 'bold 29px monospace';
       ctx.fillText('Hi there,', 58, 145);
@@ -193,12 +200,16 @@ export class Terminal {
       ctx.fillRect(42, 500, 940, 1);
       ctx.globalAlpha = 1;
       ctx.font = 'bold 24px monospace';
-      ctx.fillText('Welcome to bala4256t / Personal Workstation', 58, 531);
+      ctx.fillText('bala4256t / SHINOBI WORKSTATION', 58, 531);
       ctx.font = '22px monospace';
       ctx.fillText('>> Scroll to explore, or type "help" to begin', 58, 577);
     } else {
       ctx.font = '21px monospace';
-      ctx.fillText(this.title.slice(0, 64), 42, 88);
+      ctx.fillText(this.title.slice(0, 58), 42, 88);
+      if (this.portrait.complete && this.portrait.naturalWidth) {
+        // Keep the avatar in the header while commands use the full text area.
+        ctx.drawImage(this.portrait, 868, 15, 100, 100);
+      }
       this.pages[this.page]?.forEach((line, i) => ctx.fillText(line, 42, 133 + i * 23));
     }
     ctx.font = '20px monospace';
@@ -219,5 +230,6 @@ export class Terminal {
   destroy() {
     clearInterval(this.timer);
     this.portrait.onload = null;
+    this.portrait.onerror = null;
   }
 }
