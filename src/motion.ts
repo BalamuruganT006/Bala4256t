@@ -21,8 +21,19 @@ export class ExperienceMotion {
   private targetY = 0;
   private lastTime = 0;
   private exitTimer = 0;
-  private readyTimer = 0;
   private readonly openedAt = performance.now();
+  private minimumTimer = 0;
+  private resolveMinimum: (() => void) | undefined;
+  private quoteTimer = 0;
+  private quoteIndex = 0;
+  private readonly motivationalLines = [
+    'Keep going. Even a small step moves your story forward.',
+    'Train with patience. Build with courage. Believe in your path.',
+    "Today's effort is tomorrow's strength.",
+    "Your journey isn't over just because this part is difficult.",
+    'Believe it. Your next breakthrough starts with one more try.',
+  ];
+  private readonly runner = new Image();
   constructor(
     private readonly onStart: () => void,
     onNormal: () => void,
@@ -30,6 +41,25 @@ export class ExperienceMotion {
     this.overlay.className = 'startup-overlay';
     this.overlay.setAttribute('aria-label', 'bala4256t startup');
     this.overlay.innerHTML = `<div class="startup-panel"><p class="startup-system">bala4256t / PERSONAL WORKSTATION</p><h2>Booting<span class="boot-dots">...</span></h2><div class="startup-progress" role="progressbar" aria-label="Workstation loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div><div class="startup-readout"><p role="status">Reading local content</p><span>0%</span></div><div class="startup-actions"><button id="start-workstation" class="text-link" disabled>Enter workstation ↗</button><button id="skip-startup" class="text-link">Skip intro →</button></div></div>`;
+    const track = document.createElement('div');
+    track.className = 'startup-run-track';
+    track.innerHTML =
+      '<div class="startup-runner" aria-hidden="true"><div class="naruto-run-sprite"></div></div>';
+    this.overlay.querySelector('.startup-progress')!.before(track);
+    const motivation = document.createElement('aside');
+    motivation.className = 'startup-motivation';
+    motivation.setAttribute('aria-label', 'Naruto-inspired motivation');
+    motivation.innerHTML =
+      '<p class="startup-quote-label sr-only">Naruto-inspired motivation</p><blockquote class="startup-quote"></blockquote>';
+    const quote = motivation.querySelector<HTMLElement>('.startup-quote')!;
+    quote.textContent = this.motivationalLines[0];
+    track.append(motivation);
+    this.quoteTimer = window.setInterval(() => {
+      if (document.hidden || this.finished) return;
+      this.quoteIndex = (this.quoteIndex + 1) % this.motivationalLines.length;
+      quote.textContent = this.motivationalLines[this.quoteIndex];
+    }, 4200);
+    this.runner.src = '/images/loader/naruto-run-sheet.png';
     document.body.append(this.overlay);
     this.overlay.querySelector('#start-workstation')!.addEventListener('click', () => {
       this.finish();
@@ -39,12 +69,9 @@ export class ExperienceMotion {
       this.finish(true);
       onNormal();
     });
-    if (this.reduced.matches || location.hash) this.finish(true);
-    else {
-      document.body.classList.add('boot-active');
-      this.main.inert = true;
-      this.footer.inert = true;
-    }
+    document.body.classList.add('boot-active');
+    this.main.inert = true;
+    this.footer.inert = true;
     document.querySelectorAll<HTMLElement>('.section, .console-section').forEach((element) => {
       if (!this.reduced.matches) {
         element.classList.add('motion-reveal');
@@ -61,27 +88,51 @@ export class ExperienceMotion {
   progress(value: number, text: string) {
     if (value < this.progressValue || this.finished) return;
     this.progressValue = value;
+    this.overlay.style.setProperty('--load-progress', String(value));
     this.overlay.querySelector('.startup-progress')!.setAttribute('aria-valuenow', String(value));
     this.overlay.querySelector<HTMLElement>('.startup-progress div')!.style.width = `${value}%`;
     this.overlay.querySelector('.startup-readout p')!.textContent = text;
     this.overlay.querySelector('.startup-readout span')!.textContent = `${value}%`;
   }
-  ready(label = 'All systems ready. Make yourself at home.') {
+  async ready(label = 'All systems ready. Make yourself at home.') {
+    // Give the actual sprite a chance to load before starting the exit timer.
+    let assetTimeout = 0;
+    await Promise.race([
+      this.runner.decode().catch(() => undefined),
+      new Promise<void>((resolve) => {
+        assetTimeout = window.setTimeout(resolve, 3000);
+      }),
+    ]);
+    clearTimeout(assetTimeout);
+    if (this.finished) return;
+    const remaining = Math.max(0, 5000 - (performance.now() - this.openedAt));
+    if (remaining > 0) {
+      await new Promise<void>((resolve) => {
+        this.resolveMinimum = resolve;
+        this.minimumTimer = window.setTimeout(() => {
+          this.resolveMinimum = undefined;
+          resolve();
+        }, remaining);
+      });
+    }
+    if (this.finished) return;
     this.progress(100, label);
     const button = this.overlay.querySelector<HTMLButtonElement>('#start-workstation')!;
     button.disabled = false;
-    if (!this.finished) {
-      clearTimeout(this.readyTimer);
-      this.readyTimer = window.setTimeout(
-        () => this.finish(),
-        Math.max(500, 1800 - (performance.now() - this.openedAt)),
-      );
-    }
+    const fill = this.overlay.querySelector<HTMLElement>('.startup-progress div')!;
+    // Finish only after real readiness and the final bar transition, rather
+    // than guessing how long this device needs to compile and render the scene.
+    fill.getBoundingClientRect();
+    await Promise.allSettled(fill.getAnimations().map((animation) => animation.finished));
+    if (!this.finished) this.finish();
   }
   finish(skipAnimation = false) {
     if (this.finished) return;
     this.finished = true;
-    clearTimeout(this.readyTimer);
+    clearTimeout(this.minimumTimer);
+    this.resolveMinimum?.();
+    this.resolveMinimum = undefined;
+    clearInterval(this.quoteTimer);
     if (this.overlay.contains(document.activeElement))
       document.querySelector<HTMLAnchorElement>('.wordmark')?.focus({ preventScroll: true });
     this.main.inert = false;
@@ -169,9 +220,13 @@ export class ExperienceMotion {
     this.scrollFrame = requestAnimationFrame(this.scrollStep);
   };
   destroy() {
+    this.finished = true;
     this.cancelScroll();
+    clearTimeout(this.minimumTimer);
+    this.resolveMinimum?.();
+    this.resolveMinimum = undefined;
     clearTimeout(this.exitTimer);
-    clearTimeout(this.readyTimer);
+    clearInterval(this.quoteTimer);
     this.reveals.disconnect();
     this.reduced.removeEventListener('change', this.onPreference);
     window.removeEventListener('wheel', this.onWheel);

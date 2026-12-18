@@ -1,0 +1,5 @@
+Naruto running sprite sheet generated with the built-in imagegen tool for the owner-requested loader on 2026-12-19. It contains four transparent pixel-art frames in a 2 × 2 grid. CSS plays the frames in sequence and moves the runner along the loading bar as readiness increases.
+
+Prompt: Create a transparent 2 × 2 sprite sheet of Naruto Uzumaki sprinting toward the right, with four sequential leg poses, identical character size, fixed cell alignment and equal padding. Use spiky blond hair, a Hidden Leaf forehead protector, an orange-and-black outfit, charcoal outlines and the six Naruto Uzumaki palette colors. No background, text, grid lines or scenery.
+
+Reduced motion disables the run cycle and shows a static loader. Fresh section URLs and refreshes also show the loader. Progress follows actual 3D engine/model/shader startup and the first rendered frame. The owner requested a minimum display time of five seconds; slower rendering extends it, and the final bar transition completes before exit. Artwork decoding uses a bounded wait. Skip intro remains available.
