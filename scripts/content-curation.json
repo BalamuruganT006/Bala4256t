@@ -1,15 +1,132 @@
 {
-  "TVK": {"name":"TVK Ariyappampalayam", "category":"Web App", "featured":true, "topProject":true, "description":"A Tamil-first ward complaint portal for Ariyappampalayam, with public complaint tracking and staff dashboards.", "tech":["Next.js","TypeScript","Supabase","next-intl"], "features":["Tamil and English interface","Public complaint submission and tracking","Ward and administrative dashboards","Supabase authentication and row-level security"], "liveUrl":"https://tvk-ariyappampalayam.vercel.app/", "repoUrl":"https://github.com/BalamuruganT006/TVK-Ariyappampalayam", "role":"Personal project — featured first at the owner's request"},
-  "GOA": {"name":"Frame in Goa", "category":"Web App", "featured":true, "description":"Photo-frame and builder ID-card generator for HH Goa 2026.", "tech":["JavaScript","Node.js","Express","Canvas"], "features":["1080×1080 and 1080×1350 PNG export","Drag, pinch and zoom positioning","In-browser HEIC decoding and face-aware auto-crop","Share pages with generated preview images"],"role":"Solo Developer"},
-  "Skeduler_": {"name":"Skeduler", "category":"Web App", "featured":true, "description":"Automated timetable generation with constraint-based scheduling.","tech":["Python","Google OR-Tools","Flask","React","SQLite"],"features":["CP-SAT constraint solver","Staff conflict prevention","Excel import and timetable preview","Teacher dashboards"],"liveUrl":"https://skeduler-git-development-ananthunarashimmans-projects.vercel.app","role":"Developer"},
-  "AlgoFlow": {"name":"AlgoFlow", "category":"Web App", "featured":true, "description":"An algorithm learning workspace that turns code into interactive flowcharts.", "tech":["React","Node.js","Express","Gemini","React Flow"],"features":["Interactive algorithm flowcharts","Monaco code editor","Complexity insights","AI tutor with conversation memory"],"liveUrl":"https://algo-flow-roan.vercel.app","role":"TODO: Confirm contribution and ownership"},
-  "ff": {"name":"Forge in Fire", "category":"Game", "featured":true, "description":"A browser forging prototype: shape steel, quench it, grind an edge, and save a recipe.","tech":["TypeScript","Next.js","Three.js","Zustand","Web Audio"],"features":["Procedural steel deformation","Temperature-based forging","Quenching and grinding simulation","Recipe JSON export"],"role":"TODO: Confirm contribution and ownership"},
-  "Hostel-Mess-Attendance": {"name":"Hostel Mess Attendance", "category":"Web App", "featured":true, "description":"Meal attendance and food preferences with a live admin meal-plan summary.","tech":["React","Flask","Python","Chart.js"],"features":["Breakfast, lunch and dinner attendance","Food preference selection","Live meal-plan summary","CSV and PDF exports"],"role":"TODO: Confirm contribution and ownership"},
-  "Sympo": {"name":"FECTRA Symposium", "category":"Web App", "featured":true, "description":"Technical symposium registration with payments and automated e-ticket delivery.","tech":["React","Express","Razorpay","Nodemailer"],"features":["Event registration","Server-side payment verification","QR-coded PDF tickets","Email delivery"],"role":"TODO: Confirm contribution and ownership"},
-  "claude-code": {"category":"Other","excluded":true,"todo":"Third-party repository; do not present as personal work."},
-  "eth": {"category":"Web App","excluded":true,"todo":"Scaffold-ETH template; confirm original contribution before featuring."},
-  "Balamurugan_T": {"category":"Web App","excluded":true,"todo":"Existing portfolio; left untouched and not reused."},
-  "Crisesfication1": {"category":"Web App","todo":"Confirm relationship with S2.O and Solution before featuring."},
-  "S2.O": {"category":"Web App","todo":"Confirm relationship with Crisesfication1 and Solution before featuring."},
-  "Solution": {"category":"Web App","todo":"Confirm relationship with Crisesfication1 and S2.O before featuring."}
+  "TVK": {
+    "name": "Ward Complaint Portal",
+    "category": "Web App",
+    "featured": true,
+    "topProject": false,
+    "description": "A bilingual ward complaint portal where residents can report local issues, track complaints, and follow resolution updates.",
+    "tech": ["Next.js", "TypeScript", "Supabase", "next-intl"],
+    "features": [
+      "Tamil and English interface",
+      "Public complaint submission and tracking",
+      "Ward and administrative dashboards",
+      "Supabase authentication and row-level security"
+    ],
+    "liveUrl": "https://tvk-ariyappampalayam.vercel.app/",
+    "repoUrl": "https://github.com/BalamuruganT006/TVK-Ariyappampalayam",
+    "role": "Personal project"
+  },
+  "GOA": {
+    "name": "Frame in Goa",
+    "category": "Web App",
+    "featured": true,
+    "description": "Photo-frame and builder ID-card generator for HH Goa 2026.",
+    "tech": ["JavaScript", "Node.js", "Express", "Canvas"],
+    "features": [
+      "1080×1080 and 1080×1350 PNG export",
+      "Drag, pinch and zoom positioning",
+      "In-browser HEIC decoding and face-aware auto-crop",
+      "Share pages with generated preview images"
+    ],
+    "role": "Solo Developer"
+  },
+  "Skeduler_": {
+    "name": "Skeduler",
+    "category": "Web App",
+    "featured": true,
+    "description": "Automated timetable generation with constraint-based scheduling.",
+    "tech": ["Python", "Google OR-Tools", "Flask", "React", "SQLite"],
+    "features": [
+      "CP-SAT constraint solver",
+      "Staff conflict prevention",
+      "Excel import and timetable preview",
+      "Teacher dashboards"
+    ],
+    "liveUrl": "https://skeduler-git-development-ananthunarashimmans-projects.vercel.app",
+    "role": "Developer"
+  },
+  "AlgoFlow": {
+    "name": "AlgoFlow",
+    "category": "Web App",
+    "featured": true,
+    "description": "An algorithm learning workspace that turns code into interactive flowcharts.",
+    "tech": ["React", "Node.js", "Express", "Gemini", "React Flow"],
+    "features": [
+      "Interactive algorithm flowcharts",
+      "Monaco code editor",
+      "Complexity insights",
+      "AI tutor with conversation memory"
+    ],
+    "liveUrl": "https://algo-flow-roan.vercel.app",
+    "role": "TODO: Confirm contribution and ownership"
+  },
+  "ff": {
+    "name": "Forge in Fire",
+    "category": "Game",
+    "featured": true,
+    "description": "A browser forging prototype: shape steel, quench it, grind an edge, and save a recipe.",
+    "tech": ["TypeScript", "Next.js", "Three.js", "Zustand", "Web Audio"],
+    "features": [
+      "Procedural steel deformation",
+      "Temperature-based forging",
+      "Quenching and grinding simulation",
+      "Recipe JSON export"
+    ],
+    "role": "TODO: Confirm contribution and ownership"
+  },
+  "Hostel-Mess-Attendance": {
+    "name": "Hostel Mess Attendance",
+    "category": "Web App",
+    "featured": true,
+    "description": "Meal attendance and food preferences with a live admin meal-plan summary.",
+    "tech": ["React", "Flask", "Python", "Chart.js"],
+    "features": [
+      "Breakfast, lunch and dinner attendance",
+      "Food preference selection",
+      "Live meal-plan summary",
+      "CSV and PDF exports"
+    ],
+    "role": "TODO: Confirm contribution and ownership"
+  },
+  "Sympo": {
+    "name": "FECTRA Symposium",
+    "category": "Web App",
+    "featured": true,
+    "description": "Technical symposium registration with payments and automated e-ticket delivery.",
+    "tech": ["React", "Express", "Razorpay", "Nodemailer"],
+    "features": [
+      "Event registration",
+      "Server-side payment verification",
+      "QR-coded PDF tickets",
+      "Email delivery"
+    ],
+    "role": "TODO: Confirm contribution and ownership"
+  },
+  "claude-code": {
+    "category": "Other",
+    "excluded": true,
+    "todo": "Third-party repository; do not present as personal work."
+  },
+  "eth": {
+    "category": "Web App",
+    "excluded": true,
+    "todo": "Scaffold-ETH template; confirm original contribution before featuring."
+  },
+  "Balamurugan_T": {
+    "category": "Web App",
+    "excluded": true,
+    "todo": "Existing portfolio; left untouched and not reused."
+  },
+  "Crisesfication1": {
+    "category": "Web App",
+    "todo": "Confirm relationship with S2.O and Solution before featuring."
+  },
+  "S2.O": {
+    "category": "Web App",
+    "todo": "Confirm relationship with Crisesfication1 and Solution before featuring."
+  },
+  "Solution": {
+    "category": "Web App",
+    "todo": "Confirm relationship with Crisesfication1 and S2.O before featuring."
+  }
 }
