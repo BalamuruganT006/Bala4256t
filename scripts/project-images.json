@@ -1,9 +1,9 @@
 {
   "tvk": {
-    "src": "/images/projects/tvk.webp",
-    "sourceUrl": "https://tvk-ariyappampalayam.vercel.app/ta",
-    "capturedAt": "2026-12-18T15:20:37.215Z",
-    "kind": "live",
+    "src": "/images/projects/ward-complaint-portal.png",
+    "sourceUrl": "scripts/previews/ward-complaint-portal.html",
+    "capturedAt": "2026-12-18T18:45:02.898Z",
+    "kind": "concept",
     "width": 1280,
     "height": 800
   },

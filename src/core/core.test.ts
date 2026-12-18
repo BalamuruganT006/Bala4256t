@@ -24,10 +24,11 @@ describe('virtual file system', () => {
     const fs = createFileSystem();
     expect(fs.read('/about.md')).toContain('Balamurugan');
     expect(fs.list('/projects')).toEqual(['games/', 'other/', 'web-apps/']);
-    expect(fs.read('/projects/web-apps/tvk.md')).toContain('TVK Ariyappampalayam');
+    expect(fs.read('/projects/web-apps/tvk.md')).toContain('Ward Complaint Portal');
     expect(fs.list('/skills')).toContain('frontend.md');
   });
-  it('keeps TVK first in both content modes', () => expect(featured[0].id).toBe('tvk'));
+  it('keeps Space Shooter first in both content modes', () =>
+    expect(featured[0].id).toBe('space-shooter'));
 });
 describe('Markdown', () => {
   it('handles headings lists emphasis code and safe links', () => {

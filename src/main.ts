@@ -122,8 +122,8 @@ const cardArt: Record<string, string> = {
   sympo: '⌁',
 };
 const ordering = [
-  'tvk',
   'space-shooter',
+  'tvk',
   'goa',
   'skeduler',
   'algoflow',
@@ -169,7 +169,7 @@ function renderCards() {
       previewButton.addEventListener('click', () => selectProject(p.id, true));
       const image = document.createElement('img');
       image.src = p.preview.src;
-      image.alt = `${p.name} ${p.preview.kind === 'local' ? 'local preview' : 'live website'} screenshot`;
+      image.alt = `${p.name} ${p.preview.kind === 'concept' ? 'landing page design preview' : p.preview.kind === 'local' ? 'local preview screenshot' : 'live website screenshot'}`;
       image.width = p.preview.width;
       image.height = p.preview.height;
       image.loading = 'lazy';
@@ -178,7 +178,12 @@ function renderCards() {
       artwork.replaceChildren(previewButton);
       const badge = document.createElement('span');
       badge.className = 'project-preview-badge';
-      badge.textContent = p.preview.kind === 'local' ? 'LOCAL PREVIEW' : 'LIVE SITE';
+      badge.textContent =
+        p.preview.kind === 'concept'
+          ? 'LANDING PAGE PREVIEW'
+          : p.preview.kind === 'local'
+            ? 'LOCAL PREVIEW'
+            : 'LIVE SITE';
       artwork.append(badge);
     } else {
       artwork.setAttribute('aria-hidden', 'true');
@@ -188,7 +193,7 @@ function renderCards() {
     body.className = 'card-body';
     const category = document.createElement('p');
     category.className = 'small-label';
-    category.textContent = p.id === 'tvk' ? 'TOP PROJECT / WEB APP' : p.category;
+    category.textContent = p.topProject ? `TOP PROJECT / ${p.category.toUpperCase()}` : p.category;
     const h = document.createElement('h3');
     const button = document.createElement('button');
     button.textContent = `${p.name} ↗`;
@@ -245,7 +250,7 @@ function selectProject(id: string, focus = false) {
     const image = document.createElement('img');
     image.className = 'project-detail-image';
     image.src = p.preview.src;
-    image.alt = `${p.name} ${p.preview.kind === 'local' ? 'local preview' : 'live website'} screenshot`;
+    image.alt = `${p.name} ${p.preview.kind === 'concept' ? 'landing page design preview' : p.preview.kind === 'local' ? 'local preview screenshot' : 'live website screenshot'}`;
     image.width = p.preview.width;
     image.height = p.preview.height;
     image.decoding = 'async';
@@ -253,9 +258,11 @@ function selectProject(id: string, focus = false) {
     const caption = document.createElement('p');
     caption.className = 'screenshot-caption';
     caption.textContent =
-      p.preview.kind === 'local'
-        ? 'Screenshot from an isolated local preview of this project.'
-        : 'Screenshot from the live project website.';
+      p.preview.kind === 'concept'
+        ? 'Landing page design preview for this project.'
+        : p.preview.kind === 'local'
+          ? 'Screenshot from an isolated local preview of this project.'
+          : 'Screenshot from the live project website.';
     image.after(caption);
   }
   detail.hidden = false;

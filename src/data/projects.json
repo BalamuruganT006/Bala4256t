@@ -1,8 +1,35 @@
 [
   {
+    "id": "space-shooter",
+    "name": "Space Shooter",
+    "category": "Game",
+    "tech": ["React", "Solidity", "Shardeum Testnet"],
+    "description": "Decentralized Web3 game deployed on the Shardeum Testnet.",
+    "features": ["Decentralized Web3 game deployed on the Shardeum Testnet."],
+    "featured": true,
+    "excluded": false,
+    "liveUrl": "https://blockter-game-m8uv.vercel.app/",
+    "screenshots": [],
+    "source": {
+      "folder": null,
+      "files": ["resume: Projects"]
+    },
+    "role": "Solo Developer",
+    "todo": "TODO: Locate local source.",
+    "preview": {
+      "src": "/images/projects/space-shooter.webp",
+      "sourceUrl": "https://blockter-game-m8uv.vercel.app/",
+      "capturedAt": "2026-12-18T15:26:02.648Z",
+      "kind": "live",
+      "width": 1280,
+      "height": 800
+    },
+    "topProject": true
+  },
+  {
     "id": "tvk",
-    "name": "TVK Ariyappampalayam",
-    "description": "A Tamil-first ward complaint portal for Ariyappampalayam, with public complaint tracking and staff dashboards.",
+    "name": "Ward Complaint Portal",
+    "description": "A bilingual ward complaint portal where residents can report local issues, track complaints, and follow resolution updates.",
     "category": "Web App",
     "tech": ["Next.js", "TypeScript", "Supabase", "next-intl"],
     "features": [
@@ -13,7 +40,7 @@
     ],
     "featured": true,
     "excluded": false,
-    "topProject": true,
+    "topProject": false,
     "repoUrl": "https://github.com/BalamuruganT006/TVK-Ariyappampalayam",
     "liveUrl": "https://tvk-ariyappampalayam.vercel.app/ta",
     "screenshots": [
@@ -43,38 +70,12 @@
       "files": ["README.md", "docs/README-2026-11-29.md", "package.json"]
     },
     "todo": "",
-    "role": "Personal project — featured first at the owner's request",
+    "role": "Personal project",
     "preview": {
-      "src": "/images/projects/tvk.webp",
-      "sourceUrl": "https://tvk-ariyappampalayam.vercel.app/ta",
-      "capturedAt": "2026-12-18T15:20:37.215Z",
-      "kind": "live",
-      "width": 1280,
-      "height": 800
-    }
-  },
-  {
-    "id": "space-shooter",
-    "name": "Space Shooter",
-    "category": "Game",
-    "tech": ["React", "Solidity", "Shardeum Testnet"],
-    "description": "Decentralized Web3 game deployed on the Shardeum Testnet.",
-    "features": ["Decentralized Web3 game deployed on the Shardeum Testnet."],
-    "featured": true,
-    "excluded": false,
-    "liveUrl": "https://blockter-game-m8uv.vercel.app/",
-    "screenshots": [],
-    "source": {
-      "folder": null,
-      "files": ["resume: Projects"]
-    },
-    "role": "Solo Developer",
-    "todo": "TODO: Locate local source.",
-    "preview": {
-      "src": "/images/projects/space-shooter.webp",
-      "sourceUrl": "https://blockter-game-m8uv.vercel.app/",
-      "capturedAt": "2026-12-18T15:26:02.648Z",
-      "kind": "live",
+      "src": "/images/projects/ward-complaint-portal.png",
+      "sourceUrl": "scripts/previews/ward-complaint-portal.html",
+      "capturedAt": "2026-12-18T18:45:02.898Z",
+      "kind": "concept",
       "width": 1280,
       "height": 800
     }
@@ -1108,7 +1109,8 @@
     },
     "role": "Developer",
     "todo": "TODO: Locate local source, screenshot and verified deployment URL.",
-    "preview": null
+    "preview": null,
+    "topProject": false
   },
   {
     "id": "fellowsync",
@@ -1127,7 +1129,8 @@
     },
     "role": "Frontend Contributor",
     "todo": "TODO: Locate local source, screenshot and verified deployment URL.",
-    "preview": null
+    "preview": null,
+    "topProject": false
   },
   {
     "id": "blocksmiths",
@@ -1148,6 +1151,7 @@
     },
     "role": "Frontend Contributor",
     "todo": "TODO: Locate local source, screenshot and verified deployment URL.",
-    "preview": null
+    "preview": null,
+    "topProject": false
   }
 ]

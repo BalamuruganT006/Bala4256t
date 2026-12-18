@@ -41,7 +41,7 @@ Production builds use `VERCEL_PROJECT_PRODUCTION_URL` for the canonical URL, Ope
 
 This workspace uses `D:/code` as the user-approved equivalent of `/project`, with the portfolio built in `D:/code/portfolio` itself. Existing projects are read-only and untouched. No git commands or GitHub API/network calls are part of the scanner. GitHub URLs are ordinary visitor-activated links; no assets are fetched from GitHub.
 
-Read [PLAN.md](PLAN.md) for the inventory, selection rationale, milestones and missing information. TVK Ariyappampalayam is the top project at the owner's request. Its repository link was provided by the owner; its live URL comes from local documentation and has not been verified remotely.
+Read [PLAN.md](PLAN.md) for the inventory, selection rationale, milestones and missing information. Space Shooter is the top project at the owner's request. TVK follows in second place. Its repository link was provided by the owner; its live URL comes from local documentation.
 
 To refresh content, install Python 3.10+ and `pdfplumber`:
 
@@ -64,14 +64,14 @@ To import newly reviewed browser captures, place viewport PNGs named by project 
 
 The owner confirmed that `https://blockter-game-m8uv.vercel.app/` is Space Shooter's deployment; the current live page identifies itself as Space Shooter. Frame in Goa uses the owner-supplied `https://frame-in-goa-nine.vercel.app/`. The supplied Hostel Mess URL (`https://hostel-mess-attendance.vercel.app/`) returned HTTP 404 during capture; the portfolio uses a local screenshot and does not advertise that broken link. Forge in Fire and FECTRA are local previews because they are not deployed.
 
-The PDF parser extracts contact hyperlinks, skills, experience and education into `resume.json`, renders a review image in `tmp/pdfs`, and copies the original PDF to `public/resume`. CGPA, phone and HSC details are omitted from the public profile data and both browsing modes. Raw PDF section text is not bundled. The original downloadable PDF is unchanged. `scripts/profile-settings.json` records the seven owner-selected websites used for the “Built 7 websites” summary count, plus hidden qualifications. TVK is first and Space Shooter second. Resume-only project descriptions use reviewed mappings. The structured parsers follow this resume's heading/line format; review `scripts/sync_content.py` if the format changes. Unsupported formats produce TODOs. No private environment files or keys are scanned.
+The PDF parser extracts contact hyperlinks, skills, experience and education into `resume.json`, renders a review image in `tmp/pdfs`, and copies the original PDF to `public/resume`. CGPA, phone and HSC details are omitted from the public profile data and both browsing modes. Raw PDF section text is not bundled. The original downloadable PDF is unchanged. `scripts/profile-settings.json` records the seven owner-selected websites used for the “Built 7 websites” summary count, plus hidden qualifications. Space Shooter is first and TVK second. Resume-only project descriptions use reviewed mappings. The structured parsers follow this resume's heading/line format; review `scripts/sync_content.py` if the format changes. Unsupported formats produce TODOs. No private environment files or keys are scanned.
 
 ## Interaction
 
 - Click the computer screen or the focus button to type. The DOM input supports mobile keyboards and assistive technology; the CRT mirrors the same session.
 - `help`, `ls`, `cd`, `cat`, `pwd`, `clear`, `open <project>`, `about`, `projects`, `skills`, `experience`, `education`, `contact`, `resume`, `theme green|amber|white`, `gui`, `sudo`.
 - Up/down recalls command history. Tab completes commands, paths, project IDs and themes. If there is no completion, Tab retains normal focus navigation. Escape releases the input; PageUp/PageDown or the page buttons navigate output.
-- `open tvk` shows the same details as the first project card. Commands select the matching conventional section; page navigation and project cards update the terminal. The `gui` command switches modes and takes you to the selected section.
+- `open space-shooter` shows the same details as the first project card. Commands select the matching conventional section; page navigation and project cards update the terminal. The `gui` command switches modes and takes you to the selected section.
 - Boot text types when the workstation starts. Reduced motion skips it, camera animation, parallax and flicker.
 - A charcoal retro **Booting…** screen tracks content, interface and scene readiness, then enters automatically. Enter and skip controls remain available. The CRT powers on in close-up. Deep links and reduced-motion visitors bypass the intro.
 - The workstation stays pinned while scrolling on desktop and mobile. Scrolling pulls the camera back from the glass, arcs around the complete machine and reveals the introduction. Scrolling upward reverses the sequence. The scroll cue also advances to the full workstation view.
