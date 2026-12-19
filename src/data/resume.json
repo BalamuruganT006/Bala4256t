@@ -41,7 +41,7 @@
       "organization": "Thiran 360 AI",
       "location": "Gobichettipalayam",
       "duration": "15 days",
-      "dates": "TODO: Add experience dates",
+      "dates": "",
       "description": "Learned cloud fundamentals and practised hosting and accessing assets on AWS through hands-on sessions and live demos."
     },
     {
@@ -49,7 +49,7 @@
       "organization": "freeCodeCamp",
       "location": "",
       "duration": "",
-      "dates": "TODO: Add experience dates",
+      "dates": "",
       "description": "Got a pull request merged into the official curriculum, clarifying the documentation and instructions for JavaScript Object.hasOwn()."
     }
   ],
