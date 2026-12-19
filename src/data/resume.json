@@ -12,13 +12,13 @@
       "items": [
         "HTML",
         "CSS",
-        "JavaScript(ES6+,DOM,async/await,fetch,promises)",
-        "React(props,conditionalrendering, events)"
+        "JavaScript",
+        "React"
       ]
     },
     {
       "name": "Back End / Data",
-      "items": ["Node.js", "Express", "Python", "MongoDB (learning)", "REST APIs (Pinata)"]
+      "items": ["Node.js", "Express", "Python", "MongoDB (learning)", "REST APIs (learning)"]
     },
     {
       "name": "Web3 / Cloud / Tools",
@@ -28,7 +28,10 @@
         "AWS (cloud fundamentals)",
         "Google OR-Tools",
         "Git",
-        "GitHub"
+        "GitHub",
+        "Supabase",
+        "Vercel",
+        "Firebase"
       ]
     }
   ],
@@ -61,7 +64,7 @@
   "certifications": [
     {
       "name": "AWS Cloud Partner Certification",
-      "date": ""
+      "date": "April 21,2026"
     }
   ],
   "achievements": [

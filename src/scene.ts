@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { CSS3DObject, CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer.js';
 import type { Terminal } from './terminal';
 
 export function createScene(
@@ -24,6 +25,26 @@ export function createScene(
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   host.append(renderer.domElement);
+  // Use the same accessible terminal DOM on the glass, rather than a second,
+  // non-interactive texture copy. Restore it for normal browsing on disposal.
+  const terminalHome = document.createComment('terminal home');
+  terminal.host.before(terminalHome);
+  const terminalStyle = terminal.host.getAttribute('style');
+  const sceneRole = host.getAttribute('role');
+  const sceneLabel = host.getAttribute('aria-label');
+  host.setAttribute('role', 'group');
+  host.setAttribute('aria-label', 'Interactive computer terminal');
+  const terminalRenderer = new CSS3DRenderer();
+  terminalRenderer.domElement.className = 'computer-terminal-layer';
+  host.append(terminalRenderer.domElement);
+  const terminalScene = new THREE.Scene();
+  const terminalBody = new THREE.Group();
+  terminalScene.add(terminalBody);
+  terminal.host.classList.add('computer-terminal');
+  const terminalScreen = new CSS3DObject(terminal.host);
+  terminalScreen.position.set(0, 1.8, 1.58);
+  terminalScreen.scale.set(2.94 / 1024, 1.94 / 720, 1);
+  terminalBody.add(terminalScreen);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
   const target = new THREE.Vector3(0, 0.8, 0.25);
@@ -186,7 +207,13 @@ export function createScene(
     px = mouse.x;
     py = mouse.y;
   };
-  const onClick = () => {
+  const onClick = (event: MouseEvent) => {
+    // A click or tap can arrive without a preceding pointermove.
+    const rect = renderer.domElement.getBoundingClientRect();
+    mouse.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1,
+    );
     raycaster.setFromCamera(mouse, camera);
     if (raycaster.intersectObject(screen).length) terminal.focus(true);
   };
@@ -211,6 +238,7 @@ export function createScene(
       h = host.clientHeight;
     renderer.setPixelRatio(Math.min(devicePixelRatio, compact.matches ? 1.5 : 2));
     renderer.setSize(w, h);
+    terminalRenderer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     needsRender = true;
@@ -354,6 +382,10 @@ export function createScene(
     });
     try {
       renderer.render(scene, camera);
+      terminalBody.position.copy(body.position);
+      terminalBody.quaternion.copy(body.quaternion);
+      terminalRenderer.domElement.style.opacity = String(screenMat.uniforms.power.value);
+      terminalRenderer.render(terminalScene, camera);
     } catch (error) {
       host.dataset.renderState = 'failed';
       stopped = true;
@@ -371,7 +403,7 @@ export function createScene(
   }
   host.dataset.renderState = 'compiling';
   onProgress(82, 'Compiling workstation shaders');
-  void renderer
+  const compilation = renderer
     .compileAsync(scene, camera)
     .then(() => {
       if (stopped) return;
@@ -379,6 +411,7 @@ export function createScene(
       onProgress(90, 'Uploading the CRT texture and rendering');
     })
     .catch((error: unknown) => {
+      if (stopped) return;
       host.dataset.renderState = 'failed';
       rejectReady(error);
     });
@@ -398,21 +431,38 @@ export function createScene(
     caption.inert = false;
     heroCopy.classList.remove('is-readable');
     terminal.onKey = undefined;
+    terminal.input.blur();
+    terminal.host.classList.remove('computer-terminal');
+    terminalScreen.removeFromParent();
+    if (terminalStyle === null) terminal.host.removeAttribute('style');
+    else terminal.host.setAttribute('style', terminalStyle);
+    terminalHome.replaceWith(terminal.host);
+    // Theme may have changed while the terminal was mounted in the screen.
+    terminal.host.style.setProperty('--phosphor', terminal.currentColor);
+    terminalRenderer.domElement.remove();
+    if (sceneRole === null) host.removeAttribute('role');
+    else host.setAttribute('role', sceneRole);
+    if (sceneLabel === null) host.removeAttribute('aria-label');
+    else host.setAttribute('aria-label', sceneLabel);
     renderer.domElement.removeEventListener('pointermove', onPointer);
     renderer.domElement.removeEventListener('click', onClick);
-    scene.traverse((o) => {
-      if (o instanceof THREE.Mesh) o.geometry.dispose();
-    });
-    const textures = new Set<THREE.Texture>([texture, labelTexture]);
-    for (const m of materials) {
-      if ('map' in m && m.map instanceof THREE.Texture) textures.add(m.map);
-      m.dispose();
-    }
-    textures.forEach((t) => t.dispose());
-    (ground.material as THREE.Material).dispose();
-    renderer.dispose();
-    renderer.forceContextLoss();
     renderer.domElement.remove();
+    // Shader compilation polls renderer resources asynchronously. An early
+    // Skip intro must not free those resources while that work is in flight.
+    void compilation.then(() => {
+      scene.traverse((o) => {
+        if (o instanceof THREE.Mesh) o.geometry.dispose();
+      });
+      const textures = new Set<THREE.Texture>([texture, labelTexture]);
+      for (const m of materials) {
+        if ('map' in m && m.map instanceof THREE.Texture) textures.add(m.map);
+        m.dispose();
+      }
+      textures.forEach((t) => t.dispose());
+      (ground.material as THREE.Material).dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+    });
     delete host.dataset.renderState;
   };
   return { ready, dispose };

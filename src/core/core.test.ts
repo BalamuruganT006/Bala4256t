@@ -101,6 +101,15 @@ describe('command parser', () => {
     expect(shell.historyMove(1)).toBe('pwd');
     expect(shell.historyMove(1)).toBe('pro');
   });
+  it('restores the welcome view without losing navigation or command history', () => {
+    const shell = new Shell(createFileSystem());
+    shell.execute('cd /projects/games');
+    expect(shell.execute('welcome').effect).toEqual({ welcome: true });
+    expect(shell.cwd).toBe('/projects/games');
+    expect(shell.historyMove(-1)).toBe('welcome');
+    expect(shell.complete('wel')).toEqual(['welcome']);
+    expect(shell.execute('help').text).toContain('welcome');
+  });
   it('completes commands, absolute and relative paths, projects and themes', () => {
     const shell = new Shell(createFileSystem());
     expect(shell.complete('pro')).toEqual(['projects']);

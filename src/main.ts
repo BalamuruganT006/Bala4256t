@@ -4,6 +4,7 @@ import { featured, projects, projectMarkdown, resume, sectionMarkdown } from './
 import { renderMarkdown } from './core/markdown';
 import { Terminal } from './terminal';
 import { ExperienceMotion } from './motion';
+import { PortfolioInteractions } from './interactions';
 import type { Effect } from './core/shell';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -55,6 +56,7 @@ const startup = new ExperienceMotion(
   () => terminal.powerOn(),
   () => setMode(true),
 );
+const interactions = new PortfolioInteractions();
 
 const jsonld = document.createElement('script');
 jsonld.type = 'application/ld+json';
@@ -240,6 +242,7 @@ function renderCards() {
     grid.append(empty);
   }
   document.querySelector('#filter-status')!.textContent = `${visible.length} projects shown`;
+  interactions.refreshCards();
 }
 renderCards();
 function selectProject(id: string, focus = false) {
@@ -356,10 +359,9 @@ document
     terminal.run(`theme ${(e.target as HTMLSelectElement).value}`),
   );
 document.querySelector('#focus-terminal')!.addEventListener('click', () => {
-  terminal.focus();
-  document
-    .querySelector('#terminal')!
-    .scrollIntoView({ behavior: motionBehavior(), block: 'center' });
+  const onComputer = terminal.host.classList.contains('computer-terminal');
+  terminal.focus(onComputer);
+  if (!onComputer) terminal.host.scrollIntoView({ behavior: motionBehavior(), block: 'center' });
 });
 async function loadScene() {
   if (gui) {
@@ -456,6 +458,7 @@ window.addEventListener('pagehide', (event) => {
   teardown?.();
   terminal.destroy();
   startup.destroy();
+  interactions.destroy();
   sectionObserver.disconnect();
   heroObserver.disconnect();
 });

@@ -20,6 +20,7 @@ export class Terminal {
   private color = phosphors.amber;
   private readonly portrait = new Image();
   private welcome = false;
+  private computerStarted = false;
   private title = 'bala4256t / PERSONAL WORKSTATION';
   private body = '';
   private timer = 0;
@@ -37,6 +38,14 @@ export class Terminal {
     host.innerHTML =
       '<div class="terminal-heading"><span><i class="status-dot"></i> bala4256t · CONNECTED</span><span>LOCAL SESSION</span></div><div class="terminal-output" role="region" aria-label="Terminal output" aria-live="polite" aria-atomic="true" tabindex="0"></div><div class="terminal-pages"><button type="button" data-page="-1" aria-label="Previous terminal page">← PREV</button><span aria-live="polite"></span><button type="button" data-page="1" aria-label="Next terminal page">NEXT →</button></div><form class="command-form"><label for="command">bala:~ $</label><input id="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" aria-describedby="terminal-hint"><button type="submit" aria-label="Run command">↵</button></form><p id="terminal-hint">Try <button type="button" data-command="help">help</button> · ↑↓ history · Tab complete · Esc release</p>';
     this.input = host.querySelector('input')!;
+    const tools = document.createElement('div');
+    tools.className = 'computer-terminal-tools';
+    tools.innerHTML =
+      '<div class="computer-shortcuts" role="group" aria-label="Terminal shortcuts"><button type="button" data-command="help">help</button><button type="button" data-command="about">about</button><button type="button" data-command="projects">projects</button><button type="button" data-command="skills">skills</button><button type="button" data-command="contact">contact</button></div><label>PHOSPHOR <select aria-label="Computer phosphor theme"><option value="green">Green</option><option value="amber" selected>Amber</option><option value="white">White</option></select></label>';
+    host.querySelector('.terminal-heading')!.after(tools);
+    tools.querySelector('select')!.addEventListener('change', (event) => {
+      this.run(`theme ${(event.target as HTMLSelectElement).value}`);
+    });
     host.style.setProperty('--phosphor', this.color);
     this.portraitReady = new Promise<void>((resolve) => {
       this.portrait.onload = () => {
@@ -57,7 +66,20 @@ export class Terminal {
     host
       .querySelectorAll<HTMLButtonElement>('[data-page]')
       .forEach((b) => b.addEventListener('click', () => this.changePage(Number(b.dataset.page))));
-    host.querySelector('[data-command]')!.addEventListener('click', () => this.run('help'));
+    host.querySelectorAll<HTMLButtonElement>('[data-command]').forEach((button) => {
+      button.addEventListener('click', () => {
+        this.run(button.dataset.command!);
+        this.focus(this.host.classList.contains('computer-terminal'));
+      });
+    });
+    host.addEventListener('click', (event) => {
+      if (
+        this.host.classList.contains('computer-terminal') &&
+        event.target instanceof Element &&
+        !event.target.closest('button, input, select, label, .terminal-output')
+      )
+        this.focus(true);
+    });
     this.input.addEventListener('input', () => this.paint());
     this.input.addEventListener('focus', () => this.paint());
     this.input.addEventListener('blur', () => {
@@ -87,7 +109,9 @@ export class Terminal {
       }
       if (e.key === 'Escape') {
         this.input.blur();
-        document.querySelector<HTMLButtonElement>('#focus-terminal')?.focus();
+        this.host
+          .querySelector<HTMLButtonElement>('[data-command="help"]')
+          ?.focus({ preventScroll: true });
       }
     });
     if (deferBoot) this.show('Workstation ready. Powering on automatically.', 'STANDBY');
@@ -138,6 +162,7 @@ export class Terminal {
     this.title = title;
     this.page = 0;
     this.reflow(text);
+    this.output.scrollTop = 0;
   }
   private reflow(text: string) {
     this.pages = paginate(wrapText(plainMarkdown(text), 58), 21);
@@ -152,16 +177,35 @@ export class Terminal {
   changePage(delta: number) {
     this.page = Math.max(0, Math.min(this.pages.length - 1, this.page + delta));
     this.reflow(this.body);
+    this.output.scrollTop = 0;
   }
   run(command: string) {
+    if (
+      !this.computerStarted &&
+      this.host.classList.contains('computer-terminal') &&
+      !command.trim()
+    )
+      return;
+    this.computerStarted = true;
     const result = this.shell.execute(command);
     this.show(result.text, `bala:${this.shell.cwd} $ ${command}`);
+    if (result.effect?.welcome) {
+      this.computerStarted = false;
+      this.welcome = true;
+      this.input.value = '';
+      this.paint();
+      return;
+    }
     if (result.effect) this.onEffect(result.effect);
   }
   theme(name: string) {
     this.color = phosphors[name] || phosphors.green;
     this.host.style.setProperty('--phosphor', this.color);
+    this.host.querySelector<HTMLSelectElement>('.computer-terminal-tools select')!.value = name;
     this.paint();
+  }
+  get currentColor() {
+    return this.color;
   }
   focus(preventScroll = false) {
     if (this.booting) {
@@ -174,6 +218,9 @@ export class Terminal {
     this.input.focus({ preventScroll });
   }
   paint() {
+    this.host.classList.toggle('computer-welcome', !this.computerStarted);
+    const welcome =
+      this.welcome || (this.host.classList.contains('computer-terminal') && !this.computerStarted);
     const ctx = this.canvas.getContext('2d')!;
     ctx.fillStyle = this.color === phosphors.amber ? '#19160f' : '#111c17';
     ctx.fillRect(0, 0, 1024, 720);
@@ -181,8 +228,8 @@ export class Terminal {
     ctx.font = '22px monospace';
     ctx.textBaseline = 'top';
     ctx.fillText('bala4256t                                      64K / LOCAL', 42, 30);
-    ctx.fillRect(42, 66, this.welcome ? 940 : 790, 2);
-    if (this.welcome) {
+    ctx.fillRect(42, 66, welcome ? 940 : 790, 2);
+    if (welcome) {
       ctx.font = 'bold 29px monospace';
       ctx.fillText('Hi there,', 58, 145);
       ctx.fillRect(56, 207, 525, 58);
