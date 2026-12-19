@@ -2,6 +2,7 @@ import { projects, projectMarkdown, resume, sectionMarkdown } from '../content';
 import { FileSystem, normalizePath } from './vfs';
 export const commands = [
   'help',
+  'welcome',
   'ls',
   'cd',
   'cat',
@@ -26,6 +27,7 @@ export type Effect = {
   gui?: boolean;
   download?: string;
   clear?: boolean;
+  welcome?: boolean;
 };
 export type ShellResult = { text: string; effect?: Effect };
 export function tokenize(input: string): string[] {
@@ -98,6 +100,11 @@ export class Shell {
       const [command, ...args] = tokenize(input);
       const arg = args.join(' ');
       if (!command) return { text: '' };
+      if (command === 'welcome')
+        return {
+          text: "Hi there,\n\nI'm Balamurugan T.\nWelcome to my personal workstation.\nType help to get started.",
+          effect: { welcome: true },
+        };
       if (command === 'help')
         return {
           text: `# bala4256t command reference\n\n${commands.join(' · ')}\n\nls [path] · cd <path> · cat <file> · open <project-id>\ntheme green|amber|white · resume downloads PDF\n\n↑/↓ history · Tab completion · PageUp/PageDown pages\nEscape releases the screen. gui opens normal browsing.`,
